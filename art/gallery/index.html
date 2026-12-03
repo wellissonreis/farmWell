@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>farmWell — Amostra visual v0.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cozy game studio art review, warm and calm
+   IDEA: a wooden notice board in the game's own UI language
+   PICTURE: the farm scene itself, full width
+   COLOUR/TYPE: game palette — plum night ground, parchment cards, teal spirit accent; Pixelify Sans + Nunito
+   LAYOUT: hero scene, palette strip, one band per asset, decisions at the end */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe0,#1b1424);--card:light-dark(#fffaf0,#2e2238);--ink:light-dark(#2e2238,#f6efe0);--mute:light-dark(#6e6670,#b8ad9c);--wood:#8a5a3c;--teal:#2a9e8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",monospace;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+img{image-rendering:pixelated;width:100%;height:auto;display:block;border-radius:6px}
+.hero img{border:4px solid var(--wood);border-radius:8px}
+.lead{color:var(--mute);max-width:68ch}
+.pal{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}.pal i{width:28px;height:28px;border-radius:3px}
+.card{background:var(--card);border:3px solid var(--wood);border-radius:10px;padding:20px;margin-top:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cap{font-size:14px;color:var(--mute);margin:6px 0 0}
+.chk{background:color-mix(in srgb,var(--teal) 14%,transparent);border-left:4px solid var(--teal);padding:10px 14px;border-radius:6px;margin-top:12px}
+ol li{margin:.4em 0}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<section class="band hero">
+<h1>farmWell: amostra visual v0.2</h1>
+<p class="lead">Fazenda aconchegante de dia, fantasia suave ao entardecer. A magia aparece como luz espiritual em tons de teal e violeta, nunca em neon. Paleta fechada de 32 cores, luz vinda de cima à esquerda, contorno seletivo escuro (sem preto puro), tiles de 16 px.</p>
+<img src="scene.png" alt="Cenário: canto da fazenda com casa, plantação, lago e santuário espiritual">
+<p class="cap">Cenário: tela conceitual na resolução nativa 480×270. Saída original do ImageGen.</p>
+<div class="pal" id="pal"></div>
+</section>
+
+<section class="band"><h2>Personagem: protagonista fazendeiro</h2>
+<div class="card"><img src="char_concept.png" alt="Folha de sprites do protagonista">
+<p class="cap">Linha 1: parado nas 4 direções. Linha 2: ciclo de caminhada para baixo (4 quadros).</p><img src="char_1x.png" alt="Sprites finais 48x48" style="margin-top:16px"><p class="cap">Sprites finais de 48×48 px (ampliados 8×), na paleta oficial e com fundo transparente.</p></div></section>
+
+<section class="band"><h2>Criatura: Mossling</h2>
+<div class="card"><img src="creature_concept.png" alt="Folha de sprites do Mossling">
+<p class="cap">Espírito-raposa de musgo: orelhas de folha e chama teal na cauda. Idle com 4 quadros, 3 direções e pose de alegria.</p>
+<img src="creature_1x.png" alt="Mossling convertido para 1x" style="margin-top:16px">
+<p class="cap">Sprites finais de 48×48 px (ampliados 8×).</p></div></section>
+
+<section class="band"><h2>Interface</h2>
+<div class="card"><img src="ui.png" alt="Mockup de interface: ficha de criatura, hotbar e relógio">
+<p class="cap">Ficha de criatura em moldura de madeira e latão, hotbar de 10 espaços e painel de dia/vida/energia. Problema: o retrato mostra uma raposa genérica, não o Mossling. Será corrigido.</p></div></section>
+
+<section class="band"><h2>Decisões para aprovação</h2>
+<div class="card"><ol>
+<li><b>Identidade:</b> paleta, clima (fazenda aconchegante + magia teal) e o estilo do cenário e da UI estão aprovados?</li>
+<li><b>Escala dos sprites:</b> decidida, <b>48 px</b> (opção b).</li>
+<li><b>Design:</b> protagonista e Mossling aprovados como base?</li>
+</ol>
+<div class="chk">Nada será produzido em massa antes da sua aprovação.</div></div></section>
+<script>{const p="1b1424 2e2238 4a3449 f4d3b5 e0a882 b8705a 7a4538 5c3a2e 8a5a3c b88452 d9b27c 1f3d2f 2f6b3f 4f9a48 8cc85a c8e27a 1e3a5f 2f6fa3 5ab0d6 a8e0ec 3b2a6b 6a4bb0 a37de0 2a9e8f 5fe0c0 e8c547 f08a3e d0463c f2a0b0 f6efe0 b8ad9c 6e6670".split(" ");document.getElementById("pal").innerHTML=p.map(c=>`<i title="#${c}" style="background:#${c}"></i>`).join("")}</script>
+</body></html>
