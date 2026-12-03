@@ -1,0 +1,3 @@
+Task T37 (ART). Read art/STYLE.md and art/VISION.md first; follow STYLE strictly (48-color palette, no text, no UI, no characters). Generate ONE image with the native image generation tool: top-down 3/4 game scene, 16x16 tile grid, 480x270 art-pixels, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), matching art/review/6_fazenda_inicial and art/review/9_vila.
+Content: Magic Caves mine level: dark rocky cavern, wooden mine scaffolds, ladders and plank bridges over a chasm, minecart rails with a cart, glowing teal and violet crystal clusters lighting the walls, an underground pool, small glowing mushrooms, hanging lanterns, ore veins in the rock.
+Save art/raw/T37_caves.png

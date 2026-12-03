@@ -1,0 +1,6 @@
+Task T34 (TOOL). You are a WORKER: you edit and commit. Improve the tmux progress pane, tools/progresso.sh (and tools/worker.sh only if it needs to record stage changes).
+Goal: one compact row per ticket: ID, model, a text bar showing the stage, elapsed time. Stages in Portuguese, in order: "na fila" (queued/indicação), "analisando" (worker started, reading/planning: before the first Edit/Write/image or tool run), "implementando" (first Edit/Write/Bash/image tool event seen in the worker log), "finalizado". Derive the stage from the existing stream-json worker logs in ~/.local/state/farmwell/workers/ (do not invent a new daemon).
+Example bar: [■■■□] implementando 01:12
+Layout: at most 20 rows. Active (na fila/analisando/implementando) first, then finalizado. Finished tickets show for ~30 s, then drop off to make room for pending ones. Refresh every 2 s. Use plain bash + jq/awk only. Must not break the abrir/esperar/estado commands.
+Verify: bash -n on both scripts; run tools/progresso.sh once in a one-shot/test mode if you add one, or check its output against the existing logs.
+Commit: git add only the files you changed, message 'Tools: stage progress bar in progress pane' + trailer 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'. Final REPORT of 5 lines or fewer.
