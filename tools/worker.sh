@@ -57,7 +57,7 @@ rodar() {
       2>"$DIR/$ficha.err" | tee -a "$DIR/$ficha.log"
     codigo="${PIPESTATUS[0]}"
   else
-    claude -p --model "$exec" --permission-mode acceptEdits --allowedTools "Bash(.venv/bin/python tools/*)" "Bash(ls:*)" Read Edit Write Glob Grep --output-format stream-json --verbose "$briefing" \
+    claude -p --model "$exec" --permission-mode acceptEdits --allowedTools "Bash(.venv/bin/python tools/*)" "Bash(ls:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git log:*)" "Bash(git diff:*)" "Bash(cp:*)" "Bash(mkdir:*)" Read Edit Write Glob Grep --output-format stream-json --verbose "$briefing" \
       </dev/null 2>"$DIR/$ficha.err" | tee "$DIR/$ficha.jsonl" |
       jq -R --unbuffered -r 'fromjson? | if .type=="assistant" then (.message.content[]? |
         if .type=="text" then .text elif .type=="tool_use" then "[ferramenta] \(.name)" else empty end)
