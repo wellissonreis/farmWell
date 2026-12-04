@@ -9,7 +9,8 @@ import glob
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, T = 480, 270, 16
@@ -36,8 +37,50 @@ def tile(tx, ty):
     return grab(82, tx * T, ty * T, tx * T + T, ty * T + T, trim=False)
 
 
-def put(cv, im, x, y):
-    """Paste with bottom-center anchor at (x, y)."""
+def terr(c, r):
+    """Tile from the new terrain autotile sheet (108), 8 cols x 11 rows."""
+    return grab(108, c * T, r * T, c * T + T, r * T + T, trim=False)
+
+
+def prop(x0, y0, x1, y1):
+    return grab(109, x0, y0, x1, y1)
+
+
+TREES = {"oak": (13, 18, 54, 62), "pine": (64, 18, 98, 62), "apple": (108, 20, 146, 61),
+         "birch": (156, 18, 191, 62), "dead": (201, 22, 234, 62), "big": (244, 5, 312, 63)}
+BUSHES = [(10, 84, 26, 97), (37, 81, 57, 97), (67, 80, 88, 97)]
+ROCKS = [(102, 88, 112, 96), (124, 83, 141, 96), (150, 79, 172, 97)]
+STUMP, LOG, TUFT, CATTAIL = (184, 82, 207, 97), (220, 82, 243, 96), (255, 80, 277, 97), (291, 76, 310, 97)
+SHADOW = (256, 117, 289, 124)
+GLOW = {"torch": (47, 143, 70, 168), "lantern": (118, 142, 150, 171), "window": (177, 142, 229, 170),
+        "rune": (274, 141, 314, 169)}
+FIREFLY = [(14, 190, 22, 198), (34, 189, 43, 198), (52, 187, 67, 198)]
+
+
+def shadow(cv, x, y, w):
+    """Soft ground shadow (real sprite, scaled) centred on the feet at (x, y)."""
+    sh = prop(*SHADOW)
+    h = max(3, round(w * 0.24))
+    sh = sh.resize((int(w), h), Image.NEAREST)
+    a = sh.getchannel("A").point(lambda v: int(v * 0.5))
+    sh.putalpha(a)
+    cv.alpha_composite(sh, (int(x - w // 2), int(y - h // 2 - 1)))
+
+
+def patch(cv, row0, tx0, ty0, w, h):
+    """3x3 autotile block (cols 0-2, rows row0..row0+2) stretched to w x h tiles; middle rows/cols repeat."""
+    for j in range(h):
+        r = row0 + (0 if j == 0 else 2 if j == h - 1 else 1)
+        for i in range(w):
+            c = 0 if i == 0 else 2 if i == w - 1 else 1
+            cv.alpha_composite(terr(c, r), ((tx0 + i) * T, (ty0 + j) * T))
+
+
+def put(cv, im, x, y, sh=None):
+    """Paste with bottom-center anchor at (x, y); sh = shadow width (default 0.8 x sprite width, 0 = none)."""
+    w = im.width * 0.8 if sh is None else sh
+    if w:
+        shadow(cv, x, y, w)
     cv.alpha_composite(im, (int(x - im.width // 2), int(y - im.height)))
 
 
@@ -56,33 +99,35 @@ def icon(r, c):
     return grab(99, c * 51, r * 51, c * 51 + 51, r * 51 + 51)
 
 
-def base_farm(seed=3):
+def base_farm(seed=3, pond=False):
     rnd = random.Random(seed)
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    grass = [tile(1, 3), tile(15, 5), tile(15, 8), tile(15, 2)]  # seam-free grass tiles
+    # seeded grass variants: mostly plain/patch, rare decor tiles (all seam-free)
     for ty in range(0, 17):
         for tx in range(30):
-            cv.alpha_composite(grass[rnd.choice([0, 0, 1, 2, 3])], (tx * T, ty * T))
-    # dirt path along the bottom
-    for tx in range(30):
-        for ty in (12, 13):
-            cv.alpha_composite(tile(11, 10), (tx * T, ty * T))
-    # tilled field with real crop tiles (rows 13-15 of tileset)
-    stages = [(0, 13), (1, 13), (2, 13), (3, 13), (5, 13), (6, 13), (7, 13), (9, 13), (10, 13), (11, 13),
-              (1, 14), (2, 14), (6, 14), (10, 14)]
-    for ty in range(3, 8):
-        for tx in range(9, 22):
-            if ty % 2 == 0:
-                cv.alpha_composite(tile(0, 13), (tx * T, ty * T))
-            else:
-                cv.alpha_composite(tile(*rnd.choice(stages)), (tx * T, ty * T))
-    # fence (row 9 of tileset)
-    for tx in range(8, 23):
-        cv.alpha_composite(tile(0 if tx % 2 else 1, 9), (tx * T, 8 * T))
-    # flowers / bushes decor
-    for _ in range(18):
-        tx, ty = rnd.randrange(30), rnd.choice([0, 1, 2, 10, 11, 15, 16])
-        cv.alpha_composite(tile(rnd.randrange(6), 12), (tx * T, ty * T))
+            c = rnd.choices(range(8), [44, 1, 2, 2, 2, 3, 1, 1])[0]
+            cv.alpha_composite(terr(c, 0), (tx * T, ty * T))
+    # dirt path along the bottom (3 rows, edge tiles blend into grass); runs off-canvas both sides
+    patch(cv, 1, -1, 12, 32, 3)
+    # tilled field: 3x3 autotile block with seedlings
+    patch(cv, 4, 9, 3, 13, 5)
+    if pond:
+        patch(cv, 7, 4, 1, 5, 4)
+    # rocks, bushes, tufts (shadowed props)
+    for x, y, k in [(250, 186, 0), (36, 168, 1), (440, 180, 2), (300, 100, 1), (112, 178, 0), (410, 120, 1)]:
+        put(cv, prop(*BUSHES[k % 3]), x, y)
+    for x, y, k in [(60, 150, 1), (320, 190, 0), (410, 168, 2)]:
+        put(cv, prop(*ROCKS[k]), x, y)
+    put(cv, prop(*STUMP), 128, 100)
+    for x, y in [(240, 44), (60, 195), (435, 100)]:
+        put(cv, prop(*TUFT), x, y, 0)
+    if pond:
+        for x, y in [(80, 86), (132, 86)]:
+            put(cv, prop(*CATTAIL), x, y, 0)
+    # trees framing the edges (shadow under each)
+    for k, x, y in [("big", 30, 40), ("oak", 454, 66), ("pine", 424, 30), ("apple", 205, 188),
+                    ("birch", 330, 52), ("pine", 18, 202), ("oak", 466, 200), ("big", 440, 262)]:
+        put(cv, prop(*TREES[k]), x, y, prop(*TREES[k]).width * 0.9)
     return cv
 
 
@@ -128,7 +173,7 @@ def fog(cv, centre, radius):
 
 
 def scene_93():
-    cv = base_farm()
+    cv = base_farm(pond=True)
     objects_farm(cv)
     hotbar(cv)
     save("93_visao_em_jogo", cv)
@@ -153,7 +198,7 @@ def scene_97():
 
 
 def scene_100():
-    cv = base_farm()
+    cv = base_farm(pond=True)
     objects_farm(cv)
     mini = cv.resize((W // 8, H // 8), Image.NEAREST)
     fog(cv, (190, 125), 64)
@@ -168,6 +213,7 @@ def scene_100():
 
 def scene_107():
     cv = base_farm(seed=7)
+    rnd = random.Random(11)
     # rune fence (real sprite) along the field, scarecrow, torches
     for x in range(150, 330, 30):
         put(cv, grab(106, 29, 164, 47, 184), x, 140)
@@ -179,10 +225,23 @@ def scene_107():
     put(cv, grab(106, 14, 40, 40, 61), 300, 96)
     put(cv, grab(106, 77, 195, 105, 215), 220, 108)
     put(cv, hero(4, 0), 120, 150)
-    # night tint
-    tint = Image.new("RGBA", (W, H), (30, 40, 110, 255))
-    cv = Image.blend(cv, Image.alpha_composite(cv, Image.new("RGBA", (W, H), (0, 0, 0, 0))), 1)
-    cv = Image.blend(cv, tint, 0.45)
+    # night: multiply tint first, then ADD light glows (torches, lantern, rune fence, fireflies)
+    cv = ImageChops.multiply(cv, Image.new("RGBA", (W, H), (92, 104, 178, 255)))
+    glow = Image.new("RGB", (W, H), (0, 0, 0))
+
+    def add_glow(im, x, y, k=0.75):
+        rgb = im.convert("RGB").point(lambda v: int(v * k))
+        glow.paste(ImageChops.add(glow.crop((int(x - im.width // 2), int(y - im.height // 2),
+                                             int(x - im.width // 2) + im.width, int(y - im.height // 2) + im.height)), rgb),
+                   (int(x - im.width // 2), int(y - im.height // 2)), im.getchannel("A"))
+
+    for x in range(150, 330, 30):
+        add_glow(prop(*GLOW["rune"]), x, 129, 0.3)
+        add_glow(prop(*GLOW["torch"]), 340, 127, 0.35)
+    add_glow(prop(*GLOW["lantern"]), 140, 130, 0.5)
+    for _ in range(14):
+        add_glow(prop(*rnd.choice(FIREFLY)), rnd.randrange(20, 460), rnd.randrange(40, 230), 1.0)
+    cv = Image.fromarray(np.clip(np.asarray(cv.convert("RGB")).astype(int) + np.asarray(glow).astype(int), 0, 255).astype("uint8")).convert("RGBA")
     # raid timer bar + crop-lost icon HUD (HUD drawn after tint)
     bar(cv, W // 2 - 60, 8, 120, 6, 0.6, (230, 120, 60, 255))
     put(cv, grab(106, 77, 195, 105, 215), W // 2 - 70, 20)
