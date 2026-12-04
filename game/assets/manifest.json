@@ -862,6 +862,71 @@
         }
       ]
     },
+    "mapa_fazenda_grande": {
+      "path": "res://assets/maps/mapa_fazenda_grande.png",
+      "type": "map",
+      "size": [
+        1280,
+        720
+      ],
+      "source": "art/review/94_mapa_fazenda_grande/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "fazenda_grande_estacoes": {
+      "path": "res://assets/maps/fazenda_grande_estacoes.png",
+      "type": "map",
+      "size": [
+        1280,
+        720
+      ],
+      "source": "art/review/105_fazenda_grande_estacoes/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "cena_defesa_fazenda": {
+      "path": "res://assets/scenes/cena_defesa_fazenda.png",
+      "type": "scene",
+      "size": [
+        1280,
+        720
+      ],
+      "source": "art/review/107_cena_defesa_fazenda/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_vila_grande": {
+      "path": "res://assets/maps/mapa_vila_grande.png",
+      "type": "map",
+      "size": [
+        1280,
+        720
+      ],
+      "source": "art/review/95_mapa_vila_grande/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_santuario_grande": {
+      "path": "res://assets/maps/mapa_santuario_grande.png",
+      "type": "map",
+      "size": [
+        1280,
+        720
+      ],
+      "source": "art/review/96_mapa_santuario_grande/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
     "mapa_estrada": {
       "path": "res://assets/maps/mapa_estrada.png",
       "type": "map",
@@ -1134,6 +1199,58 @@
       "rows": 1,
       "freeform": true
     },
+    "culturas": {
+      "path": "res://assets/items/culturas.png",
+      "type": "spritesheet",
+      "size": [
+        170,
+        255
+      ],
+      "source": "art/review/101_culturas/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ferramentas": {
+      "path": "res://assets/items/ferramentas.png",
+      "type": "spritesheet",
+      "size": [
+        263,
+        164
+      ],
+      "source": "art/review/102_ferramentas/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "cuidados_animais": {
+      "path": "res://assets/items/cuidados_animais.png",
+      "type": "spritesheet",
+      "size": [
+        295,
+        147
+      ],
+      "source": "art/review/103_cuidados_animais/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ataque_fazenda": {
+      "path": "res://assets/creatures/ataque_fazenda.png",
+      "type": "spritesheet",
+      "size": [
+        190,
+        229
+      ],
+      "source": "art/review/106_ataque_fazenda/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
     "ui_inventario": {
       "path": "res://assets/ui/ui_inventario.png",
       "type": "ui",
@@ -1285,6 +1402,84 @@
         268
       ],
       "source": "art/review/39_mapa_mundi/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "visao_em_jogo": {
+      "path": "res://assets/scenes/visao_em_jogo.png",
+      "type": "scene",
+      "size": [
+        480,
+        270
+      ],
+      "source": "art/review/93_visao_em_jogo/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ui_combate_controles": {
+      "path": "res://assets/ui/ui_combate_controles.png",
+      "type": "ui",
+      "size": [
+        1440,
+        480
+      ],
+      "source": "art/review/97_ui_combate_controles/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "efeitos_magias": {
+      "path": "res://assets/fx/efeitos_magias.png",
+      "type": "ui",
+      "size": [
+        448,
+        768
+      ],
+      "source": "art/review/98_efeitos_magias/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "icones_magias": {
+      "path": "res://assets/ui/icones_magias.png",
+      "type": "ui",
+      "size": [
+        307,
+        204
+      ],
+      "source": "art/review/99_icones_magias/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "caixas_dialogo": {
+      "path": "res://assets/ui/caixas_dialogo.png",
+      "type": "ui",
+      "size": [
+        1280,
+        720
+      ],
+      "source": "art/review/104_caixas_dialogo/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "visao_neblina": {
+      "path": "res://assets/scenes/visao_neblina.png",
+      "type": "scene",
+      "size": [
+        480,
+        270
+      ],
+      "source": "art/review/100_visao_neblina/c_final.png",
       "frame": null,
       "columns": 1,
       "rows": 1,
