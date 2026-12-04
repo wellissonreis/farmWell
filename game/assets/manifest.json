@@ -195,13 +195,13 @@
       "path": "res://assets/creatures/anim_feras.png",
       "type": "spritesheet",
       "size": [
-        512,
-        1152
+        640,
+        1280
       ],
       "source": "art/review/92_anim_feras/c_final.png",
       "frame": 128,
-      "columns": 4,
-      "rows": 9
+      "columns": 5,
+      "rows": 10
     },
     "cenas_historia": {
       "path": "res://assets/scenes/cenas_historia.png",
