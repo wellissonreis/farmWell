@@ -25,6 +25,42 @@ Check the day/gold/flag gates, player choice consequences, original writing and 
 2. Open this file and the project rules, then review the dialogue and the unrelated `tools/worker.sh` change noted above. Ask the user for the next priority if no new ticket is given.
 3. If ai-memory is installed at home, select the correct project and check its available context. This document incorporates the pending startup handoff; the ai-memory database itself is separate from Git and may require its own transfer or server access.
 
+## Install ai-memory and bring memory home
+
+These steps use a local Linux or macOS installation. For native Windows, use the [official installation guide](https://aimemory.sh/install/). Install the Codex CLI and/or Claude Code on the home machine before configuring ai-memory so setup can detect them.
+
+1. On this machine, create a private backup outside the repository:
+
+   ```sh
+   ai-memory backup --to "$HOME/ai-memory-backup.tar.gz"
+   ```
+
+   Transfer that file securely to the home machine. It contains memory across projects and may contain sensitive material; do not commit it to Git. The backup includes the wiki and database, but excludes credentials, external configuration, raw workstream ledgers, logs and models; it is not a complete machine migration.
+
+2. On the home machine, install ai-memory using the [official installer](https://github.com/akitaonrails/ai-memory/blob/main/INSTALL_FOR_AGENTS.md):
+
+   ```sh
+   curl -fsSL https://github.com/akitaonrails/ai-memory/releases/latest/download/install.sh | sh
+   ```
+
+   Open a new terminal if `ai-memory` is not yet on `PATH`. Before setup, restore the backup to the default data directory:
+
+   ```sh
+   ai-memory restore --from "$HOME/ai-memory-backup.tar.gz"
+   ```
+
+   This assumes the transferred file is in the home directory and the destination data directory is empty. If it already contains data, stop and review `ai-memory restore --help`; `--force` overwrites existing data. Restore keeps an existing configuration by default; review any restored configuration before adopting it.
+
+3. Configure the service, hooks, MCP and skills for the agents installed on the home machine:
+
+   ```sh
+   ai-memory setup --plan
+   ai-memory setup
+   ai-memory status
+   ```
+
+   Follow setup's prompt, restart the agent, and run `ai-memory list-projects` and `ai-memory recent` from the cloned `farmWell` directory to verify that the intended project and its memories are visible. If project routing differs on the new machine, inspect `ai-memory recent --help` and specify the correct workspace and project. The consumed startup handoff is already summarized in this file; a restored database does not guarantee that single-use handoff will be delivered again.
+
 ## Sources and limits
 
 The pending ai-memory handoff identified the dialogue ticket; a project-scoped ai-memory search for `farmWell OR Mythroot` returned one historical session. The repository and Git snapshot above supply the current state. No full session history was loaded, and no visual or automated QA was performed for this documentation-only handoff.
