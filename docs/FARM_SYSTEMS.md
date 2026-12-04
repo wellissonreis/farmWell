@@ -56,3 +56,8 @@ A simpler Stardew-like loop. Premise (art/VISION.md): the farm looks ordinary fr
 - 88 — expanded farm map
 
 Style source of truth: art/STYLE.md.
+
+## Play styles
+- The story is fully optional. Players can follow the sanctuary story arcs, or ignore them and just farm forever.
+- Farmer mode: no story prompts, sanctuary hints can be dismissed, and all farm/shop/automation/expansion systems are available from day one.
+- Story progress never blocks farming; farming never forces the story.

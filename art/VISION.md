@@ -24,3 +24,5 @@ Every human character is Black, with varied medium-to-very-deep brown skin and d
 
 ## Visual
 See user moodboards: warm, dense, detailed pixel art. Magic is teal/violet glow. UI is parchment and wood. Character creator: gender, skin, hair, outfit, cape, hat, boots.
+
+Play styles: the story is fully optional; players may follow the sanctuary arcs or just farm forever (Farmer mode), and neither path blocks the other.
