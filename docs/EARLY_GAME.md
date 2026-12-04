@@ -36,6 +36,7 @@ Design notes only. Ticket DOC-NPCSTORY. NPC names and roles: [NPCS_DIALOGUE.md](
 3. **First creature (day 7-9)**: the egg hatches after 2 days in the barn nest. Feed cost: ~50g of hay and berries. Jurema explains care. This is the reveal that the farm was a sanctuary.
 4. **First magic (creature bond heart 1, ~day 9-11)**: Dona Benedita gives the grimoire and the first spell, vine whip (Q). Requires: hatchling alive, bond heart 1, and 300g for the study fee (ink, runes). No combat yet; the spell works on weeds and overgrowth.
 5. **First combat (after the first spell, ~day 11-13)**: Seu Osvaldo trains the player. First enemies are weak (slimes, crows) at the road and forest edge. Combos unlock after the second spell. Potion kit from Mãe Zulmira (100g).
+6. **Farm raids (gate)**: raids NEVER occur on days 1-3 or before magic and combat are unlocked (step 5). Peaceful mode disables them entirely. See FARM_SYSTEMS.md "Farm raids".
 
 ## Gold targets summary
 

@@ -49,6 +49,31 @@ A simpler Stardew-like loop. Premise (art/VISION.md): the farm looks ordinary fr
 - Parcels can be cleared and built on freely; buildings and crops persist.
 - On the world map the farm stays a small fixed icon, regardless of size.
 
+## Farm raids
+Creatures sometimes raid the farm at night. Combat uses the spells and attacks in docs/CONTROLS_COMBAT.md.
+
+**Gate:** never days 1-3, and never before magic and combat are unlocked (see EARLY_GAME.md). Peaceful-mode players never get raids.
+
+**Flow**
+- Dusk warning: raid icon on the HUD plus a sound cue. The farm bell rings the alarm.
+- Raid = a 60-120 s wave of small raiders heading for crops.
+- Each raider that reaches a crop and finishes eating destroys ONE seedling/crop tile (lost; "crop lost" popup).
+- Losses are capped per raid (e.g. max ~10% of crop tiles) so a raid is never devastating.
+
+**Raiders:** thorn-mole (digs under fences), shadow crow (flies over fences), bramble rat (fast, weak), moss imp (slow, tougher).
+
+**Defenses**
+- Fences (block ground raiders) and rune fences (damage and repel).
+- Spike traps, torches, scarecrow totem (scares crows, draws raiders away).
+- Guard dog/creature; sanctuary creatures can help fight.
+- Automation-heavy farms need defenses: more unsupervised tiles means more exposure.
+
+**Frequency:** scales with farm size and story progress. A peaceful mode toggle (settings) disables raids for pure-farmer players and respects the optional story.
+
+**Rewards (full defense, no crops lost):** drops, gold, raider materials.
+
+**Godot notes:** `RaidManager` node schedules and spawns raids. Signals: `raid_started`, `crop_lost`, `raid_ended`. Crop tiles belong to group `crops`; raiders target nodes in that group.
+
 ## Art asset index (art/review)
 - 83 — farm buildings
 - 84 — automation (sprinklers, feeders, hoppers, kegs/jars/presses, rune-spirits, storage)
