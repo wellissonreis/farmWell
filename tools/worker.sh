@@ -33,7 +33,7 @@ abrir() {
   cmd="$(printf '%q ' env "FARMWELL_WORKERS_DIR=$DIR" bash "$SCRIPT" _rodar "$ficha" "$exec")"
   if tmux list-windows -t "$SESSAO" -F '#{window_name}' | grep -qx worker; then
     painel="$(tmux split-window -d -t "$SESSAO:worker" -c "$RAIZ" -P -F '#{pane_id}' "$cmd")"
-    tmux select-layout -t "$SESSAO:worker" tiled >/dev/null
+    tmux select-layout -t "$SESSAO:worker" tiled >/dev/null 2>&1 || true
   else
     painel="$(tmux new-window -d -t "$SESSAO:" -n worker -c "$RAIZ" -P -F '#{pane_id}' "$cmd")"
   fi
@@ -71,7 +71,7 @@ rodar() {
   printf 'ficha=%s\nexec=%s\ncodigo=%s\nduracao_s=%s\n' "$ficha" "$exec" "$codigo" "$((fim - inicio))" >"$DIR/$ficha.fim.tmp"
   mv -f "$DIR/$ficha.fim.tmp" "$DIR/$ficha.fim"
   tmux set -p -t "${TMUX_PANE:-}" @state "$([ "$codigo" -eq 0 ] && echo success || echo error)" 2>/dev/null || true
-  tmux run-shell -b -d 1 "tmux select-layout -t $SESSAO:worker tiled" 2>/dev/null || true
+  tmux run-shell -b -d 1 "tmux select-layout -t $SESSAO:worker tiled >/dev/null 2>&1 || true" 2>/dev/null || true
 }
 
 esperar() {
