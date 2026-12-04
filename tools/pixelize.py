@@ -42,6 +42,13 @@ def quant(rgb, lab=False):
         d = (((to_lab(flat.reshape(-1, 3))[:, None, :] - PAL_LAB[None]) ** 2) * np.array([0.6, 1.5, 1.5])).sum(2)
     else:
         d = (((flat - PAL[None]) ** 2) * W8).sum(2)
+        # hue term: Lab a/b distance stops saturated teal/cyan from snapping to palette greys
+        # pixel chroma is boosted so dull slate-teal still compares closer to teal than to neutral grey
+        # only cool pixels (a<-4: green/teal/cyan side) get it, warm skin/wood/leather stay untouched
+        pab = to_lab(flat.reshape(-1, 3))[:, None, 1:]
+        cool = (pab[..., 0] < -4) & (pab[..., 0] > -60)
+        ab = np.where(cool[..., None], 3.5, 1.0) * pab - PAL_LAB[None, :, 1:]
+        d = d + np.where(cool, 1.0, 0.0) * (ab ** 2).sum(2)
     return PAL[d.argmin(1)].reshape(rgb.shape).astype(np.uint8)
 
 
