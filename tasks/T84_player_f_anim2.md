@@ -1,0 +1,3 @@
+Task T84 (ART). Read art/STYLE.md first. Generate ONE sprite sheet with the native image generation tool. Flat solid magenta #FF00FF background, frames evenly spaced in rows, genuine low-res pixel art (uniform square pixels, big flat shapes, clean 1px dark-hued outline, 48-color palette, no text). Never use magenta inside sprites. Keep EXACTLY the approved designs.
+Female protagonist (art/review/25_npcs_2 row 1), 48x48 cells, ~44 px tall, 4 frames per row: Row1 run down, Row2 run right, Row3 pickaxe swing down, Row4 sword slash right, Row5 harvest pick-up, Row6 axe chop right, Row7 hurt (2) + faint (2), Row8 sleep (2) + yawn (2).
+Save art/raw/T84_player_f_anim2.png

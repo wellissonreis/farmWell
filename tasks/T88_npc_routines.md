@@ -1,0 +1,3 @@
+Task T88 (ART). Read art/STYLE.md first. Generate ONE sprite sheet with the native image generation tool. Flat solid magenta #FF00FF background, frames evenly spaced in rows, genuine low-res pixel art (uniform square pixels, big flat shapes, clean 1px dark-hued outline, 48-color palette, no text). Never use magenta inside sprites. Keep EXACTLY the approved designs.
+NPC routine actions, 48x48 cells, ~44 px, 4 frames per row, keep designs from art/review/9_vila and art/review/25_npcs_2: Row1 blacksmith hammering at anvil (anvil included), Row2 vendor arranging goods, Row3 tavern keeper wiping mug, Row4 fisherman casting, Row5 archivist reading/turning page, Row6 child playing with wooden sword.
+Save art/raw/T88_npc_routines.png

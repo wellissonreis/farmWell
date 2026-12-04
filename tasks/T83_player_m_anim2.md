@@ -1,0 +1,3 @@
+Task T83 (ART). Read art/STYLE.md first. Generate ONE sprite sheet with the native image generation tool. Flat solid magenta #FF00FF background, frames evenly spaced in rows, genuine low-res pixel art (uniform square pixels, big flat shapes, clean 1px dark-hued outline, 48-color palette, no text). Never use magenta inside sprites. Keep EXACTLY the approved designs.
+Male protagonist (art/review/5_protagonista), 48x48 cells, ~44 px tall, 4 frames per row: Row1 run down, Row2 run right, Row3 pickaxe swing down, Row4 sword slash right, Row5 harvest pick-up (crouch, grab, lift, show item overhead), Row6 fishing cast right, Row7 hurt (2) + faint (2), Row8 sleep in place (2) + yawn (2).
+Save art/raw/T83_player_m_anim2.png

@@ -1,0 +1,2 @@
+Task T90 (ART). Read art/STYLE.md and art/review/27_mapa_fazenda first. Generate ONE image with the native image generation tool, no text. Same exact playable farm map as art/review/27_mapa_fazenda (identical layout) at DAWN: pink-gold light, long soft shadows to the right, morning mist over the stream, dew sparkles on the plots, rooster on the fence, protagonist (art/review/5_protagonista) stretching by the door. Genuine low-res pixel art, 480x270 art-pixels, 48-color palette.
+Save art/raw/T90_farm_dawn.png

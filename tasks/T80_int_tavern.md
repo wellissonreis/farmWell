@@ -1,0 +1,3 @@
+Task T80 (ART). Read art/STYLE.md first. Generate ONE image with the native image generation tool, no text. GAME-READY INTERIOR MAP: top-down 3/4 room interior of a 2D farming RPG on a strict 16x16 tile grid, 480x270 art-pixels, flat floor plane, walls shown as a top strip with front face, furniture as separate objects on tiles, walkable floor space, protagonist from art/review/5_protagonista at true scale (~44 px). Genuine low-res pixel art, uniform square pixels, 48-color palette, same look as art/review/27_mapa_fazenda.
+Content: village tavern interior: bar counter with the tavern keeper from art/review/25_npcs_2, barrels, round tables with stools, fireplace, notice board (blank papers), stairs up, two villagers seated.
+Save art/raw/T80_int_tavern.png

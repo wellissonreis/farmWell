@@ -1,0 +1,2 @@
+Task T89 (ART). Read art/STYLE.md and art/review/27_mapa_fazenda first. Generate ONE image with the native image generation tool, no text. Same exact playable farm map as art/review/27_mapa_fazenda (identical layout, tiles and objects) in RAIN: cooler desaturated tint, diagonal rain streaks, puddles on the path, ripples on the stream, wet darker soil in the plots, protagonist (art/review/5_protagonista) under a leaf umbrella. Genuine low-res pixel art, 480x270 art-pixels, 48-color palette.
+Save art/raw/T89_farm_rain.png

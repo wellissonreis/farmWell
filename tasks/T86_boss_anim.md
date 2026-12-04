@@ -1,0 +1,3 @@
+Task T86 (ART). Read art/STYLE.md first. Generate ONE sprite sheet with the native image generation tool. Flat solid magenta #FF00FF background, frames evenly spaced in rows, genuine low-res pixel art (uniform square pixels, big flat shapes, clean 1px dark-hued outline, 48-color palette, no text). Never use magenta inside sprites. Keep EXACTLY the approved designs.
+Bosses from art/review/22_monstros_sombrios on 64x64 cells (~58 px), 4 frames per row: Row1 Rootwarden walk, Row2 Rootwarden root-slam attack, Row3 Drowned Knight walk, Row4 Drowned Knight sword sweep attack, Row5 hurt (2 per boss).
+Save art/raw/T86_boss_anim.png
