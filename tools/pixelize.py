@@ -23,15 +23,32 @@ PAL = load_palette()
 W8 = np.array([0.30, 0.59, 0.11])
 
 
-def quant(rgb):
+def to_lab(rgb):
+    c = np.asarray(rgb, float) / 255
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    m = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    xyz = (c @ m.T) / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+PAL_LAB = to_lab(PAL)
+
+
+def quant(rgb, lab=False):
     flat = rgb.reshape(-1, 1, 3).astype(float)
-    idx = (((flat - PAL[None]) ** 2) * W8).sum(2).argmin(1)
-    return PAL[idx].reshape(rgb.shape).astype(np.uint8)
+    if lab:
+        # large-cell downscale path: Lab keeps hue/chroma, so colour-cast greens do not snap to palette greys
+        d = (((to_lab(flat.reshape(-1, 3))[:, None, :] - PAL_LAB[None]) ** 2) * np.array([0.6, 1.5, 1.5])).sum(2)
+    else:
+        d = (((flat - PAL[None]) ** 2) * W8).sum(2)
+    return PAL[d.argmin(1)].reshape(rgb.shape).astype(np.uint8)
 
 
 def is_key(rgb):
     r, g, b = (rgb[..., i].astype(int) for i in range(3))
-    return (r - g > 60) & (b - g > 45)  # magenta and pinkish fringe
+    # magenta bg and pinkish fringe; g must be low so purples (robes) are not keyed
+    return (r - g > 60) & (b - g > 45) & (g < 0.62 * np.minimum(r, b))
 
 
 def fit_grid(rgb, lo=4, hi=18):
@@ -54,6 +71,28 @@ def fit_grid(rgb, lo=4, hi=18):
     return s, res[s][1], res[s][2]
 
 
+def fit_phase(rgb, s):
+    """Fixed cell size s (float): find the (ox, oy) phase that minimises within-cell colour variance."""
+    f = rgb.astype(float)
+    H, W = f.shape[:2]
+    def cost(o, n):
+        e = np.arange(0, int((n - o) // s) + 1) * s + o
+        return np.round(e).astype(int)
+    best = None
+    for oy in range(int(s)):
+        ey = cost(oy, H)
+        for ox in range(int(s)):
+            ex = cost(ox, W)
+            sub = f[ey[0]:ey[-1], ex[0]:ex[-1]]
+            ry, rx = ey[:-1] - ey[0], ex[:-1] - ex[0]
+            n = np.diff(ey)[:, None] * np.diff(ex)[None, :]
+            s1 = np.add.reduceat(np.add.reduceat(sub, ry, 0), rx, 1)
+            s2 = np.add.reduceat(np.add.reduceat(sub ** 2, ry, 0), rx, 1)
+            err = (s2 - s1 ** 2 / n[..., None]).sum() / n.sum()
+            if best is None or err < best[0]: best = (err, float(ox), float(oy))
+    return best[1], best[2]
+
+
 def sample(rgb, s, ox, oy):
     H, W = rgb.shape[:2]
     n_y, n_x = int((H - oy) // s), int((W - ox) // s)
@@ -61,10 +100,18 @@ def sample(rgb, s, ox, oy):
     for i in range(n_y):
         for j in range(n_x):
             y0, x0 = oy + i * s, ox + j * s
-            m = s / 4
+            m = s / 8 if s > 9 else s / 4
             c = rgb[int(y0 + m):max(int(y0 + s - m), int(y0 + m) + 1),
                     int(x0 + m):max(int(x0 + s - m), int(x0 + m) + 1)].reshape(-1, 3)
-            q = quant(c.reshape(-1, 1, 3)).reshape(-1, 3)
+            if s > 9:  # downscaling a finer raw grid: average, but keep outlines (mode would give speckle)
+                dark = to_lab(c)[:, 0] < 22
+                if dark.mean() >= 0.5:
+                    c = c[dark]
+                else:
+                    keep = c[~dark] if (~dark).any() else c
+                    out[i, j] = quant(keep.mean(0).reshape(1, 1, 3).astype(np.uint8), True)[0, 0]
+                    continue
+            q = quant(c.reshape(-1, 1, 3), s > 9).reshape(-1, 3)
             vals, cnt = np.unique(q, axis=0, return_counts=True)  # mode of palette colours
             out[i, j] = vals[cnt.argmax()]
     return out
@@ -83,6 +130,7 @@ def sprite(rgb, s=None, height=None):
         ys = np.where((~is_key(rgb)).any(1))[0]; xs = np.where((~is_key(rgb)).any(0))[0]
         rgb = rgb[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
         grid = (rgb.shape[0] / height, 0.0, 0.0)
+        if grid[0] > 9: grid = (grid[0],) + fit_phase(rgb, grid[0])
     elif s: grid = (s, 0, 0)
     else: grid = fit_grid(rgb)
     raw_key = is_key(rgb)
@@ -95,6 +143,7 @@ def sprite(rgb, s=None, height=None):
             a[i, j] = 0 if cell.mean() > 0.5 else 255
     # drop magenta-fringe leftovers: red/pink/violet pixels touching transparency
     fr = {(208, 70, 60), (242, 160, 176), (163, 125, 224), (106, 75, 176)}
+    if s > 9: fr = {(208, 70, 60), (242, 160, 176)}  # large cells: violet is real art (robes), not fringe
     for _ in range(2):
         t = np.pad(a == 0, 1, constant_values=True)
         edge = t[:-2, 1:-1] | t[2:, 1:-1] | t[1:-1, :-2] | t[1:-1, 2:]
