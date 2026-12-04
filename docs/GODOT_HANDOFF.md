@@ -1,5 +1,7 @@
 # Godot 4 Handoff (Mythroot)
 
+See also: [CONTROLS_COMBAT.md](CONTROLS_COMBAT.md) (controls, zoom, spells, combos).
+
 Status: UNVERIFIED. Project and assets were prepared as text without Godot installed. Open `game/` in Godot 4.3+ and fix warnings first.
 
 ## Layout

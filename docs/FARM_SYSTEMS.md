@@ -1,5 +1,7 @@
 # Mythroot — Farm Systems (design notes)
 
+See also: [CONTROLS_COMBAT.md](CONTROLS_COMBAT.md) (controls, zoom, spells, combos).
+
 A simpler Stardew-like loop. Premise (art/VISION.md): the farm looks ordinary from the road; behind the barn lies a hidden creature sanctuary. All human characters are Black, drawn with dignity (see VISION.md cast rule). Design only, no code.
 
 ## Core loop
