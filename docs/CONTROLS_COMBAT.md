@@ -76,3 +76,21 @@ Selectable in Settings and switchable at any time (also mid-fight).
 ## See also
 - `docs/GODOT_HANDOFF.md`
 - `docs/FARM_SYSTEMS.md`
+
+## World feel (MOBA-like)
+- Each region is a large STATIC hand-built map (no procedural generation),
+  seen through a moving camera.
+- Fast traversal: tune walk speed so crossing a full region takes ~30-45 s;
+  sprint, mount and dash spells make it shorter. Fast-travel waystones link
+  regions.
+- Fog of war like LoL: vision radius around the player, allies, tamed
+  creatures and placed lanterns/totems.
+  - Explored-but-unseen areas are dimmed and show only terrain/buildings (no
+    live monsters or NPC positions).
+  - Unexplored areas are dark fog.
+  - Bushes/tall grass hide units.
+- Minimap with fog: click it to move the camera, right-click to path there.
+- Camera: lock toggle (Y); edge-pan when unlocked; spacebar re-centers.
+- Farm: fog is off (safe home).
+- Godot: fog as a low-res visibility texture updated per tick and drawn with
+  a shader.
