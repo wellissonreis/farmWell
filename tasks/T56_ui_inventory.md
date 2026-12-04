@@ -1,0 +1,3 @@
+Task T56 (ART). Read art/STYLE.md, art/VISION.md and the approved art in art/review/ first. Generate ONE image with the native image generation tool, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), 48-color palette, 480x270 art-pixels. UI style: parchment panels with dark wood frames and rounded corners, mobile landscape, large touch targets. Leave text areas as blank parchment lines (no letters or numbers).
+Screen: inventory + crafting. Left: 6x4 grid of item slots filled with item icons like art/review/26_itens; right: character paper-doll preview of the protagonist with equipment slots; bottom: tab buttons with icons (bag, hammer, map, creature paw, gear).
+Save art/raw/T56_ui_inventory.png

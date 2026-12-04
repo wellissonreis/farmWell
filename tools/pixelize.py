@@ -160,6 +160,7 @@ def sprite(rgb, s=None, height=None):
         edge = t[:-2, 1:-1] | t[2:, 1:-1] | t[1:-1, :-2] | t[1:-1, 2:]
         bad = np.array([[tuple(c) in fr for c in row] for row in px]) & edge & (a > 0)
         a[bad] = 0
+    px = px.copy(); px[a == 0] = 0  # keyed cells: no quantized-magenta (red) RGB left under alpha 0
     img = Image.fromarray(np.dstack([px, a]), "RGBA")
     return img.crop(img.getbbox()), round(s, 1)
 
@@ -187,6 +188,7 @@ def sheet(rgb, px=None):
         edge = t[:-2, 1:-1] | t[2:, 1:-1] | t[1:-1, :-2] | t[1:-1, 2:]
         bad = np.array([[tuple(c) in fr for c in row] for row in px_]) & edge & (a > 0)
         a[bad] = 0
+    px_ = px_.copy(); px_[a == 0] = 0
     return Image.fromarray(np.dstack([px_, a]), "RGBA"), s
 
 
