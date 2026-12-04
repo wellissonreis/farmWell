@@ -1,0 +1,2 @@
+Task T149_sanct_autumn (ART). Read art/STYLE.md and art/VISION.md first (CAST RULE: all humans are Black). Generate ONE image with the native image generation tool, no text. Task: REDRAW art/review/73_vale_santuario/a_conceito.png IDENTICALLY (same composition, 16x16 grid, every building, tile, creature and person in place, same scale) changing ONLY the season: AUTUMN: orange/red/gold foliage, fallen leaves on paths and roofs, pumpkins and hay bales near the feeding area, warm low light.
+Save art/raw/T149_sanct_autumn.png

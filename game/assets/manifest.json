@@ -152,6 +152,57 @@
       "rows": 1,
       "freeform": true
     },
+    "santuario_primavera": {
+      "path": "res://assets/maps/santuario_primavera.png",
+      "type": "map",
+      "size": [
+        477,
+        269
+      ],
+      "source": "art/review/89_santuario_primavera/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "santuario_outono": {
+      "path": "res://assets/maps/santuario_outono.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/90_santuario_outono/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "santuario_inverno": {
+      "path": "res://assets/maps/santuario_inverno.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/91_santuario_inverno/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "anim_feras": {
+      "path": "res://assets/creatures/anim_feras.png",
+      "type": "spritesheet",
+      "size": [
+        512,
+        1152
+      ],
+      "source": "art/review/92_anim_feras/c_final.png",
+      "frame": 128,
+      "columns": 4,
+      "rows": 9
+    },
     "cenas_historia": {
       "path": "res://assets/scenes/cenas_historia.png",
       "type": "scene",

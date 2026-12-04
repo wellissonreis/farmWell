@@ -1,0 +1,2 @@
+Task T148_sanct_spring (ART). Read art/STYLE.md and art/VISION.md first (CAST RULE: all humans are Black). Generate ONE image with the native image generation tool, no text. Task: REDRAW art/review/73_vale_santuario/a_conceito.png IDENTICALLY (same composition, 16x16 grid, every building, tile, creature and person in place, same scale) changing ONLY the season: SPRING: fresh light greens, blossoming trees (pink/white petals drifting), flower patches, eggs in the nest starting to glow, baby moss sprouts.
+Save art/raw/T148_sanct_spring.png
