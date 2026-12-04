@@ -1,0 +1,3 @@
+Task T62 (ART). Read art/STYLE.md and art/VISION.md first. Generate ONE sprite sheet with the native image generation tool. Flat solid magenta #FF00FF background, frames evenly spaced in rows, genuine low-res pixel art (uniform square pixels, big flat shapes, clean 1px dark-hued outline, 48-color palette, no text). Never use magenta or pink-magenta inside the sprites.
+Effects sheet, 4 frames per row on 48x48 cells: Row 1 tool hit dust puff. Row 2 crop harvest sparkle pop. Row 3 sword slash arc. Row 4 teal nature-magic burst of leaves. Row 5 violet arcane spell orb. Row 6 golden heal glow rising. Row 7 water splash (fishing). Row 8 creature affection hearts rising. Bright readable shapes.
+Save art/raw/T62_fx.png

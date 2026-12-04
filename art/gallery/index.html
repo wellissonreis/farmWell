@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>farmWell — Amostra visual v0.1</title>
+<title>farmWell — Galeria final de conceito</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cozy game studio art review, warm and calm
@@ -12,8 +12,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Pixelify Sans",monospace;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px}
+h1,h2,h3{font-family:"Pixelify Sans",monospace;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px}h3{font-size:22px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
 img{image-rendering:pixelated;width:100%;height:auto;display:block;border-radius:6px}
 .hero img{border:4px solid var(--wood);border-radius:8px}
@@ -24,44 +24,79 @@ img{image-rendering:pixelated;width:100%;height:auto;display:block;border-radius
 .cap{font-size:14px;color:var(--mute);margin:6px 0 0}
 .chk{background:color-mix(in srgb,var(--teal) 14%,transparent);border-left:4px solid var(--teal);padding:10px 14px;border-radius:6px;margin-top:12px}
 ol li{margin:.4em 0}
+.card img+img{margin-top:16px}
 @media(max-width:700px){.two{grid-template-columns:1fr}}
 </style></head><body>
 <section class="band hero">
-<h1>farmWell: amostra visual v0.2</h1>
-<p class="lead">Fazenda aconchegante de dia, fantasia suave ao entardecer. A magia aparece como luz espiritual em tons de teal e violeta, nunca em neon. Paleta fechada de 32 cores, luz vinda de cima à esquerda, contorno seletivo escuro (sem preto puro), tiles de 16 px.</p>
-<img src="scene.png" alt="Cenário: canto da fazenda com casa, plantação, lago e santuário espiritual">
-<p class="cap">Cenário: tela conceitual na resolução nativa 480×270. Saída original do ImageGen.</p>
+<h1>farmWell: galeria final de conceito</h1>
+<p class="lead">Fazenda aconchegante de dia, fantasia suave ao entardecer. A magia aparece como luz espiritual em tons de teal e violeta, nunca em neon. Paleta fechada de 48 cores, luz vinda de cima à esquerda, contorno seletivo escuro (sem preto puro), tiles de 16 px e sprites de 48 px. Cada seção abaixo mostra o resultado final ampliado de uma pasta de revisão.</p>
+<img src="../review/40_tela_titulo/b_final_ampliado.png" alt="Tela de título" loading="lazy">
 <div class="pal" id="pal"></div>
 </section>
 
-<section class="band"><h2>Personagem: protagonista fazendeiro</h2>
-<div class="card"><img src="char_concept.png" alt="Folha de sprites do protagonista">
-<p class="cap">Linha 1: parado nas 4 direções. Linha 2: ciclo de caminhada para baixo (4 quadros).</p><img src="char_1x.png" alt="Sprites finais 48x48" style="margin-top:16px"><p class="cap">Sprites finais de 48×48 px (ampliados 8×), na paleta oficial e com fundo transparente.</p></div></section>
+<section class="band"><h2>Personagens</h2>
+<div class="card"><h3>1. Personagem</h3><img src="../review/1_personagem/c_final_ampliado.png" alt="Personagem" loading="lazy"></div>
+<div class="card"><h3>5. Protagonista</h3><img src="../review/5_protagonista/b_final_ampliado.png" alt="Protagonista" loading="lazy"></div>
+<div class="card"><h3>8. Animações</h3><img src="../review/8_animacoes/b_final_ampliado_caminhada.png" alt="Animação de caminhada" loading="lazy"><img src="../review/8_animacoes/b_final_ampliado_pulo.png" alt="Animação de pulo" loading="lazy"></div>
+<div class="card"><h3>25. NPCs 2</h3><img src="../review/25_npcs_2/b_final_ampliado.png" alt="NPCs 2" loading="lazy"></div>
+<div class="card"><h3>29. Animação do protagonista (M)</h3><img src="../review/29_anim_protagonista_m/b_final_ampliado.png" alt="Animação do protagonista masculino" loading="lazy"></div>
+<div class="card"><h3>30. Animação do protagonista (F)</h3><img src="../review/30_anim_protagonista_f/b_final_ampliado.png" alt="Animação da protagonista feminina" loading="lazy"></div>
+<div class="card"><h3>38. NPCs: caminhada</h3><img src="../review/38_npcs_caminhada/b_final_ampliado.png" alt="NPCs caminhando" loading="lazy"></div>
+</section>
 
-<section class="band"><h2>Criatura: Mossling</h2>
-<div class="card"><img src="creature_concept.png" alt="Folha de sprites do Mossling">
-<p class="cap">Espírito-raposa de musgo: orelhas de folha e chama teal na cauda. Idle com 4 quadros, 3 direções e pose de alegria.</p>
-<img src="creature_1x.png" alt="Mossling convertido para 1x" style="margin-top:16px">
-<p class="cap">Sprites finais de 48×48 px (ampliados 8×).</p></div></section>
+<section class="band"><h2>Criaturas e Monstros</h2>
+<div class="card"><h3>2. Criatura</h3><img src="../review/2_criatura/c_final_ampliado.png" alt="Criatura" loading="lazy"></div>
+<div class="card"><h3>7. Primeira criatura</h3><img src="../review/7_primeira_criatura/b_final_ampliado.png" alt="Primeira criatura" loading="lazy"></div>
+<div class="card"><h3>21. Criaturas</h3><img src="../review/21_criaturas/b_final_ampliado.png" alt="Criaturas" loading="lazy"></div>
+<div class="card"><h3>22. Monstros sombrios</h3><img src="../review/22_monstros_sombrios/b_final_ampliado_pequenos.png" alt="Monstros pequenos" loading="lazy"><img src="../review/22_monstros_sombrios/b_final_ampliado_chefes.png" alt="Chefes" loading="lazy"></div>
+<div class="card"><h3>35. Criaturas 3</h3><img src="../review/35_criaturas_3/b_final_ampliado.png" alt="Criaturas 3" loading="lazy"></div>
+<div class="card"><h3>36. Crescimento do filhote</h3><img src="../review/36_crescimento_filhote/b_final_ampliado.png" alt="Crescimento do filhote" loading="lazy"></div>
+</section>
+
+<section class="band"><h2>Mapas jogáveis</h2>
+<div class="card"><h3>3. Cenário</h3><img src="../review/3_cenario/b_final_ampliado.png" alt="Cenário" loading="lazy"></div>
+<div class="card"><h3>6. Fazenda inicial</h3><img src="../review/6_fazenda_inicial/b_final_ampliado.png" alt="Fazenda inicial" loading="lazy"></div>
+<div class="card"><h3>9. Vila</h3><img src="../review/9_vila/b_final_ampliado_praca.png" alt="Praça da vila" loading="lazy"><img src="../review/9_vila/b_final_ampliado_moradores.png" alt="Moradores da vila" loading="lazy"></div>
+<div class="card"><h3>20. Fazenda restaurada</h3><img src="../review/20_fazenda_restaurada/b_final_ampliado.png" alt="Fazenda restaurada" loading="lazy"></div>
+<div class="card"><h3>27. Mapa da fazenda</h3><img src="../review/27_mapa_fazenda/b_final_ampliado.png" alt="Mapa da fazenda" loading="lazy"></div>
+<div class="card"><h3>28. Mapa da vila</h3><img src="../review/28_mapa_vila/b_final_ampliado.png" alt="Mapa da vila" loading="lazy"></div>
+<div class="card"><h3>33. Fazenda à noite</h3><img src="../review/33_fazenda_noite/b_final_ampliado.png" alt="Fazenda à noite" loading="lazy"></div>
+<div class="card"><h3>34. Fazenda no inverno</h3><img src="../review/34_fazenda_inverno/b_final_ampliado.png" alt="Fazenda no inverno" loading="lazy"></div>
+</section>
+
+<section class="band"><h2>Regiões (ilustração)</h2>
+<div class="card"><h3>11. Templo</h3><img src="../review/11_templo/b_final_ampliado.png" alt="Templo" loading="lazy"></div>
+<div class="card"><h3>12. Lago Espelho</h3><img src="../review/12_lago_espelho/b_final_ampliado.png" alt="Lago Espelho" loading="lazy"></div>
+<div class="card"><h3>13. Cavernas</h3><img src="../review/13_cavernas/b_final_ampliado.png" alt="Cavernas" loading="lazy"></div>
+<div class="card"><h3>14. Estrada</h3><img src="../review/14_estrada/b_final_ampliado.png" alt="Estrada" loading="lazy"></div>
+<div class="card"><h3>15. Mata profunda</h3><img src="../review/15_mata_profunda/b_final_ampliado.png" alt="Mata profunda" loading="lazy"></div>
+<div class="card"><h3>16. Bosque ancestral</h3><img src="../review/16_bosque_ancestral/b_final_ampliado.png" alt="Bosque ancestral" loading="lazy"></div>
+<div class="card"><h3>17. Serra do Cume</h3><img src="../review/17_serra_do_cume/b_final_ampliado.png" alt="Serra do Cume" loading="lazy"></div>
+<div class="card"><h3>18. Ilha Velha</h3><img src="../review/18_ilha_velha/b_final_ampliado.png" alt="Ilha Velha" loading="lazy"></div>
+<div class="card"><h3>19. Floresta exterior</h3><img src="../review/19_floresta_exterior/b_final_ampliado.png" alt="Floresta exterior" loading="lazy"></div>
+</section>
+
+<section class="band"><h2>Construções, Tiles e Itens</h2>
+<div class="card"><h3>23. Construções</h3><img src="../review/23_construcoes/b_final_ampliado.png" alt="Construções" loading="lazy"></div>
+<div class="card"><h3>24. Tiles e plantações</h3><img src="../review/24_tiles_plantacoes/b_final_ampliado.png" alt="Tiles e plantações" loading="lazy"></div>
+<div class="card"><h3>26. Itens</h3><img src="../review/26_itens/b_final_ampliado.png" alt="Itens" loading="lazy"></div>
+</section>
 
 <section class="band"><h2>Interface</h2>
-<div class="card"><img src="ui.png" alt="Mockup de interface: ficha de criatura, hotbar e relógio">
-<p class="cap">Ficha de criatura em moldura de madeira e latão, hotbar de 10 espaços e painel de dia/vida/energia. Problema: o retrato mostra uma raposa genérica, não o Mossling. Será corrigido.</p></div></section>
+<div class="card"><h3>4. Interface</h3><img src="../review/4_interface/b_final_ampliado.png" alt="Interface" loading="lazy"></div>
+<div class="card"><h3>10. Interface mobile</h3><img src="../review/10_interface_mobile/b_final_ampliado.png" alt="Interface mobile" loading="lazy"></div>
+<div class="card"><h3>31. UI: inventário</h3><img src="../review/31_ui_inventario/b_final_ampliado.png" alt="UI de inventário" loading="lazy"></div>
+<div class="card"><h3>32. UI: diário</h3><img src="../review/32_ui_diario/b_final_ampliado.png" alt="UI de diário" loading="lazy"></div>
+</section>
 
-<section class="band"><h2>Amostras aprovadas v0.2</h2>
-<div class="card"><img src="v02_protagonista.png" alt="Protagonista fazendeiro, amostra aprovada v0.2">
-<p class="cap">Protagonista fazendeiro: versão final ampliada, na paleta de 48 cores.</p>
-<img src="v02_fazenda_inicial.png" alt="Fazenda inicial, amostra aprovada v0.2" style="margin-top:16px">
-<p class="cap">Fazenda inicial: cenário de início de jogo, ampliado.</p>
-<img src="v02_primeira_criatura.png" alt="Primeira criatura, amostra aprovada v0.2" style="margin-top:16px">
-<p class="cap">Primeira criatura: versão final ampliada.</p></div></section>
+<section class="band"><h2>Efeitos</h2>
+<div class="card"><h3>37. Efeitos</h3><img src="../review/37_efeitos/b_final_ampliado.png" alt="Efeitos" loading="lazy"></div>
+</section>
 
-<section class="band"><h2>Decisões para aprovação</h2>
-<div class="card"><ol>
-<li><b>Identidade:</b> paleta, clima (fazenda aconchegante + magia teal) e o estilo do cenário e da UI estão aprovados?</li>
-<li><b>Escala dos sprites:</b> decidida, <b>48 px</b> (opção b).</li>
-<li><b>Design:</b> protagonista e Mossling aprovados como base?</li>
-</ol>
-<div class="chk">Nada será produzido em massa antes da sua aprovação.</div></div></section>
+<section class="band"><h2>Mapa e Título</h2>
+<div class="card"><h3>39. Mapa-múndi</h3><img src="../review/39_mapa_mundi/b_final_ampliado.png" alt="Mapa-múndi" loading="lazy"></div>
+<div class="card"><h3>40. Tela de título</h3><img src="../review/40_tela_titulo/b_final_ampliado.png" alt="Tela de título" loading="lazy"></div>
+</section>
+
 <script>{const p="1b1424 2e2238 4a3449 f4d3b5 e0a882 b8705a 7a4538 5c3a2e 8a5a3c b88452 d9b27c 1f3d2f 2f6b3f 4f9a48 8cc85a c8e27a 1e3a5f 2f6fa3 5ab0d6 a8e0ec 3b2a6b 6a4bb0 a37de0 2a9e8f 5fe0c0 e8c547 f08a3e d0463c f2a0b0 f6efe0 b8ad9c 6e6670".split(" ");document.getElementById("pal").innerHTML=p.map(c=>`<i title="#${c}" style="background:#${c}"></i>`).join("")}</script>
 </body></html>

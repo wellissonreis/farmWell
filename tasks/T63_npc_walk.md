@@ -1,0 +1,3 @@
+Task T63 (ART). Read art/STYLE.md and art/VISION.md first. Generate ONE sprite sheet with the native image generation tool. Flat solid magenta #FF00FF background, frames evenly spaced in rows, genuine low-res pixel art (uniform square pixels, big flat shapes, clean 1px dark-hued outline, 48-color palette, no text). Never use magenta or pink-magenta inside the sprites.
+Walk cycles for NPCs, ~44 px tall on 48x48 cells, keep the exact designs from art/review/9_vila (blacksmith, archivist, vendor) and art/review/25_npcs_2 (tavern keeper, fisherman, alchemist): one row per NPC, 4 frames walk down then 4 frames walk right (8 frames per row), clearly alternating legs.
+Save art/raw/T63_npc_walk.png

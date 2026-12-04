@@ -1,0 +1,3 @@
+Task T65 (ART). Read art/STYLE.md, art/VISION.md and the approved art in art/review/ first. Generate ONE image with the native image generation tool, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), 48-color palette, no text or letters.
+Title screen key art, 480x270 art-pixels: dusk over the inherited farm seen from a hill, the protagonist (straw hat, rust cape) and the moss hatchling on the hill looking down; behind the farm the forest and the Mirror Lake glowing faintly, the ghost stag silhouette of light in the sky, the Creature Temple ruins on a distant ridge, fireflies. Leave a clear empty band at the top center for the logo and a clear area at the bottom for menu buttons.
+Save art/raw/T65_title.png

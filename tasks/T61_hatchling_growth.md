@@ -1,0 +1,3 @@
+Task T61 (ART). Read art/STYLE.md and art/VISION.md first. Generate ONE sprite sheet with the native image generation tool. Flat solid magenta #FF00FF background, frames evenly spaced in rows, genuine low-res pixel art (uniform square pixels, big flat shapes, clean 1px dark-hued outline, 48-color palette, no text). Never use magenta or pink-magenta inside the sprites.
+Growth stages of the moss hatchling from art/review/7_primeira_criatura (keep the design), left to right on one row each: Row 1 front view: egg, baby (~24 px), young (~36 px), adult (~44 px, bigger leaf wings, mossy mane), elder (~56 px, tiny flowering tree on its back) on 64x64 cells. Row 2 the same five in side view.
+Save art/raw/T61_hatchling_growth.png
