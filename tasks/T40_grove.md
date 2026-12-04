@@ -1,0 +1,3 @@
+Task T40 (ART). Read art/STYLE.md and art/VISION.md first; follow STYLE strictly (48-color palette, no text, no UI, no characters). Generate ONE image with the native image generation tool: top-down 3/4 game scene, 16x16 tile grid, 480x270 art-pixels, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), matching art/review/6_fazenda_inicial and art/review/12_lago_espelho. Keep it readable: clear walkable paths, not overcrowded.
+Content: Ancestral Grove: one colossal centuries-old tree at center with golden hanging lights, a ring of standing stones carved with runes, small moss altars with offerings, violet magical flowers, floating firefly spirits, a misty spring, soft twilight.
+Save art/raw/T40_grove.png

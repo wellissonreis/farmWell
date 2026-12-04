@@ -1,0 +1,3 @@
+Task T41 (ART). Read art/STYLE.md and art/VISION.md first; follow STYLE strictly (48-color palette, no text, no UI, no characters). Generate ONE image with the native image generation tool: top-down 3/4 game scene, 16x16 tile grid, 480x270 art-pixels, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), matching art/review/6_fazenda_inicial and art/review/12_lago_espelho. Keep it readable: clear walkable paths, not overcrowded.
+Content: Summit Range: mountain cliffs with a switchback stone stair path, a rope bridge over a gorge with a tall waterfall into clouds, pine trees, a lookout watchtower, a cave camp with a tent and campfire, snowy peaks in the upper background, clear daylight.
+Save art/raw/T41_summit.png
