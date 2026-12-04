@@ -30,7 +30,7 @@ abrir() {
   rm -f "$DIR/$ficha".{fim,report,err}; : >"$DIR/$ficha.log"
   printf 'ficha=%s\nexec=%s\nstatus=rodando\ninicio=%s\n' "$ficha" "$exec" "$(date +%s)" >"$DIR/$ficha.meta"
 
-  cmd="$(printf '%q ' env "FARMWELL_WORKERS_DIR=$DIR" bash "$SCRIPT" _rodar "$ficha" "$exec")"
+  cmd="$(printf '%q ' env "FARMWELL_WORKERS_DIR=$DIR" "CLAUDE_CONFIG_DIR=${CLAUDE_CONFIG_DIR:-$HOME/.claude-conta2}" bash "$SCRIPT" _rodar "$ficha" "$exec")"
   if tmux list-windows -t "$SESSAO" -F '#{window_name}' | grep -qx worker; then
     painel="$(tmux split-window -d -t "$SESSAO:worker" -c "$RAIZ" -P -F '#{pane_id}' "$cmd")"
     tmux select-layout -t "$SESSAO:worker" tiled >/dev/null 2>&1 || true
@@ -57,7 +57,7 @@ rodar() {
       2>"$DIR/$ficha.err" | tee -a "$DIR/$ficha.log"
     codigo="${PIPESTATUS[0]}"
   else
-    claude -p --model "$exec" --permission-mode acceptEdits --allowedTools "Bash(.venv/bin/python:*)" "Bash(ls:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git log:*)" "Bash(git diff:*)" "Bash(cp:*)" "Bash(mkdir:*)" Read Edit Write Glob Grep --output-format stream-json --verbose "$briefing" \
+    claude -p --model "$exec" --permission-mode acceptEdits --allowedTools "Bash(.venv/bin/python:*)" "Bash(ls:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git log:*)" "Bash(git diff:*)" "Bash(cp:*)" "Bash(mkdir:*)" "Bash(git rm:*)" "Bash(curl:*)" "Bash(unzip:*)" "Bash(chmod:*)" "Bash(godot:*)" "Bash(tools/godot/godot:*)" Read Edit Write Glob Grep --output-format stream-json --verbose "$briefing" \
       </dev/null 2>"$DIR/$ficha.err" | tee "$DIR/$ficha.jsonl" |
       jq -R --unbuffered -r 'fromjson? | if .type=="assistant" then (.message.content[]? |
         if .type=="text" then .text elif .type=="tool_use" then "[ferramenta] \(.name)" else empty end)
