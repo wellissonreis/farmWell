@@ -47,8 +47,19 @@ def quant(rgb, lab=False):
 
 def is_key(rgb):
     r, g, b = (rgb[..., i].astype(int) for i in range(3))
-    # magenta bg and pinkish fringe; g must be low so purples (robes) are not keyed
-    return (r - g > 60) & (b - g > 45) & (g < 0.62 * np.minimum(r, b))
+    # strict: near-pure magenta only (violet/lavender art is never seed background)
+    strict = (r > 190) & (b > 190) & (g < 90) & (abs(r - b) < 60)
+    # loose: magenta + pinkish fringe; only kept when connected to strict magenta or the image border
+    loose = ((r - g > 60) & (b - g > 45) & (g < 0.62 * np.minimum(r, b))) | strict
+    cur = strict.copy()
+    cur[0, :] |= loose[0, :]; cur[-1, :] |= loose[-1, :]
+    cur[:, 0] |= loose[:, 0]; cur[:, -1] |= loose[:, -1]
+    while True:
+        d = cur.copy()
+        d[1:] |= cur[:-1]; d[:-1] |= cur[1:]; d[:, 1:] |= cur[:, :-1]; d[:, :-1] |= cur[:, 1:]
+        d &= loose
+        if (d == cur).all(): return cur
+        cur = d
 
 
 def fit_grid(rgb, lo=4, hi=18):
@@ -182,8 +193,10 @@ def sheet(rgb, px=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("raw"); ap.add_argument("out")
-    ap.add_argument("--px", type=int); ap.add_argument("--no-key", action="store_true")
+    ap.add_argument("--px", type=float); ap.add_argument("--no-key", action="store_true")
     ap.add_argument("--sheet", action="store_true", help="magenta-keyed mixed-size sheet, one global grid, no frame split")
+    ap.add_argument("--cols", type=int, help="animation sheet: equal cells, columns per row")
+    ap.add_argument("--rows", type=int, help="animation sheet: equal cells, number of rows")
     ap.add_argument("--frame", type=int, default=32)
     ap.add_argument("--height", type=int, help="target sprite height in art pixels (tallest sprite)")
     a = ap.parse_args()
@@ -198,8 +211,29 @@ def main():
     else:
         mask = ~is_key(rgb)
         rows, sprites = [], []
-        tallest = max(y1 - y0 for y0, y1 in bands(mask.any(1)))
-        for y0, y1 in bands(mask.any(1)):
+        if a.cols and a.rows:  # animation sheet: fixed equal cells keep row/frame order, FX stay in their frame
+            H, W = mask.shape
+            cells = []
+            cnt, win = mask.sum(1), H // a.rows // 4
+            yb = [0] + [k * H // a.rows - win + int(np.argmin(cnt[k * H // a.rows - win:k * H // a.rows + win]))
+                        for k in range(1, a.rows)] + [H]
+            for r in range(a.rows):
+                for c in range(a.cols):
+                    y0, y1, x0, x1 = yb[r], yb[r + 1], c * W // a.cols, (c + 1) * W // a.cols
+                    m = mask[y0:y1, x0:x1]
+                    ys, xs = np.where(m)
+                    cells.append((y0, y1, x0, x1, (ys.max() - ys.min() + 1) if len(ys) else 0))
+            tallest = max(cc[4] for cc in cells)
+            for r in range(a.rows):
+                row = []
+                for c in range(a.cols):
+                    y0, y1, x0, x1, bh = cells[r * a.cols + c]
+                    hh = round(a.height * bh / tallest) if a.height else None
+                    spr, s = sprite(rgb[y0:y1, x0:x1], a.px, hh); row.append(spr); sprites.append(s)
+                rows.append(row)
+        else:
+          tallest = max(y1 - y0 for y0, y1 in bands(mask.any(1)))
+          for y0, y1 in bands(mask.any(1)):
             if y1 - y0 < 30: continue
             row = []
             for x0, x1 in bands(mask[y0:y1].any(0)):
