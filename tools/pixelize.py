@@ -208,6 +208,7 @@ def main():
     ap.add_argument("--rows", type=int, help="animation sheet: equal cells, number of rows")
     ap.add_argument("--frame", type=int, default=32)
     ap.add_argument("--height", type=int, help="target sprite height in art pixels (tallest sprite)")
+    ap.add_argument("--blank", action="append", help="row,col cell to clear (repeatable), 0-indexed")
     a = ap.parse_args()
     rgb = np.asarray(Image.open(a.raw).convert("RGB"))
 
@@ -258,6 +259,9 @@ def main():
             for c, spr in enumerate(row):
                 if spr.width > F or spr.height > F: print(f"warn r{r}c{c} {spr.size} > {F}")
                 img.paste(spr, (c * F + (F - spr.width) // 2, r * F + F - spr.height - 1))
+        for rc in a.blank or []:  # garbage cells: "row,col" -> fully transparent
+            br, bc = map(int, rc.split(","))
+            img.paste((0, 0, 0, 0), (bc * F, br * F, (bc + 1) * F, (br + 1) * F))
         info = f"grids={sprites}"
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     img.save(a.out)
