@@ -1,0 +1,3 @@
+Task T68 (ART). Read art/STYLE.md, art/VISION.md and the approved art in art/review/ first. Generate ONE image with the native image generation tool, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), 48-color palette, 480x270 art-pixels. UI style like art/review/31_ui_inventario: parchment panels, dark wood frames, rounded corners, mobile landscape, large touch targets. Blank parchment lines instead of text (no letters or numbers).
+Screen: village shop. Left: the vendor NPC from art/review/9_vila behind a wooden counter, framed portrait. Right: a shop list of items (icons from art/review/26_itens) each with a coin icon and blank price plate, a quantity stepper and a buy button; top-right coin purse panel.
+Save art/raw/T68_ui_shop.png
