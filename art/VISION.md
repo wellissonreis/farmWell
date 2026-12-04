@@ -19,5 +19,8 @@ Centuries ago, humans and creatures lived in balance in the **Forgotten Vale** (
 ## World (one continuous map)
 Farm (safe base: old stone/timber house, half-ruined barn, 4 plots, well, broken fences, fruit trees, stream/pond, hidden structures) · Rural road · Valley Village (square, fountain, tavern, smith, market, shops, library, temple; NPCs with routines) · Outer Forest · Deep Woods · Ancestral Grove · Creature Temple (ruins) · Mirror Lake (pier, island, night phenomena) · Magic Caves · Summit Range (Serra do Cume) · Old Isle (Ilha Velha).
 
+## Cast rule
+Every human character is Black, with varied medium-to-very-deep brown skin and diverse contemporary Black hairstyles, drawn with dignity. The protagonists are the Black woman and man in `art/review/68_personagens_novos` (animations 75/76). The old hat boy and red-haired girl are superseded.
+
 ## Visual
 See user moodboards: warm, dense, detailed pixel art. Magic is teal/violet glow. UI is parchment and wood. Character creator: gender, skin, hair, outfit, cape, hat, boots.
