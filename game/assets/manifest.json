@@ -40,19 +40,6 @@
       "rows": 1,
       "freeform": true
     },
-    "vale_santuario": {
-      "path": "res://assets/maps/vale_santuario.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/73_vale_santuario/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
     "anim_dragoes": {
       "path": "res://assets/creatures/anim_dragoes.png",
       "type": "spritesheet",
@@ -138,58 +125,6 @@
           "loop": true
         }
       ]
-    },
-    "vale_santuario_noite": {
-      "path": "res://assets/maps/vale_santuario_noite.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/80_vale_santuario_noite/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "santuario_primavera": {
-      "path": "res://assets/maps/santuario_primavera.png",
-      "type": "map",
-      "size": [
-        477,
-        269
-      ],
-      "source": "art/review/89_santuario_primavera/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "santuario_outono": {
-      "path": "res://assets/maps/santuario_outono.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/90_santuario_outono/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "santuario_inverno": {
-      "path": "res://assets/maps/santuario_inverno.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/91_santuario_inverno/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
     },
     "anim_feras": {
       "path": "res://assets/creatures/anim_feras.png",
@@ -927,71 +862,6 @@
         }
       ]
     },
-    "mapa_fazenda": {
-      "path": "res://assets/maps/mapa_fazenda.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/27_mapa_fazenda/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "mapa_vila": {
-      "path": "res://assets/maps/mapa_vila.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/28_mapa_vila/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "fazenda_noite": {
-      "path": "res://assets/maps/fazenda_noite.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/33_fazenda_noite/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "fazenda_inverno": {
-      "path": "res://assets/maps/fazenda_inverno.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/34_fazenda_inverno/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "fazenda_outono": {
-      "path": "res://assets/maps/fazenda_outono.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/43_fazenda_outono/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
     "mapa_estrada": {
       "path": "res://assets/maps/mapa_estrada.png",
       "type": "map",
@@ -1104,32 +974,6 @@
         268
       ],
       "source": "art/review/52_mapa_ilha/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "fazenda_chuva": {
-      "path": "res://assets/maps/fazenda_chuva.png",
-      "type": "map",
-      "size": [
-        478,
-        268
-      ],
-      "source": "art/review/57_fazenda_chuva/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "fazenda_amanhecer": {
-      "path": "res://assets/maps/fazenda_amanhecer.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/58_fazenda_amanhecer/c_final.png",
       "frame": null,
       "columns": 1,
       "rows": 1,
@@ -1285,19 +1129,6 @@
         479
       ],
       "source": "art/review/87_ui_loja_expansao/c_final.png",
-      "frame": null,
-      "columns": 1,
-      "rows": 1,
-      "freeform": true
-    },
-    "fazenda_expandida": {
-      "path": "res://assets/maps/fazenda_expandida.png",
-      "type": "map",
-      "size": [
-        477,
-        268
-      ],
-      "source": "art/review/88_fazenda_expandida/c_final.png",
       "frame": null,
       "columns": 1,
       "rows": 1,
