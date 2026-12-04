@@ -1,0 +1,2 @@
+Task T158_spell_icons (ART). Read art/STYLE.md and art/VISION.md first (all humans Black). Generate ONE image with the native image generation tool, no text. Flat solid magenta #FF00FF background. Genuine low-res pixel art. 24 square spell/skill ICONS 32x32 in a 6x4 grid, framed in thin wood/gold borders: nature, fire, frost, rune/arcane, lightning, healing, movement, combo skills; plus 3 combo-chain badge icons (x2, x3, x5).
+Save art/raw/T158_spell_icons.png
