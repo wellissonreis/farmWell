@@ -153,16 +153,45 @@ def sprite(rgb, s=None, height=None):
     return img.crop(img.getbbox()), round(s, 1)
 
 
+def sheet(rgb, px=None):
+    """Magenta-keyed sheet of mixed-size objects: one global grid, keyed cells transparent, no frame splitting."""
+    key = is_key(rgb)
+    if px: grid = (px, 0, 0)
+    else:
+        ys, xs = np.where(~key)
+        cy, cx = int(np.median(ys)), int(np.median(xs))
+        y0, x0 = max(0, cy - 200), max(0, cx - 200)
+        s, ox, oy = fit_grid(rgb[y0:y0 + 400, x0:x0 + 400])
+        grid = (s, (ox - x0) % s, (oy - y0) % s)
+    s, ox, oy = grid
+    px_ = sample(rgb, s, ox, oy)
+    a = np.zeros(px_.shape[:2], np.uint8)
+    for i in range(a.shape[0]):
+        for j in range(a.shape[1]):
+            cell = key[int(oy + i * s):int(oy + (i + 1) * s), int(ox + j * s):int(ox + (j + 1) * s)]
+            a[i, j] = 0 if cell.mean() > 0.5 else 255
+    fr = {(208, 70, 60), (242, 160, 176)}
+    for _ in range(2):
+        t = np.pad(a == 0, 1, constant_values=True)
+        edge = t[:-2, 1:-1] | t[2:, 1:-1] | t[1:-1, :-2] | t[1:-1, 2:]
+        bad = np.array([[tuple(c) in fr for c in row] for row in px_]) & edge & (a > 0)
+        a[bad] = 0
+    return Image.fromarray(np.dstack([px_, a]), "RGBA"), s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("raw"); ap.add_argument("out")
     ap.add_argument("--px", type=int); ap.add_argument("--no-key", action="store_true")
+    ap.add_argument("--sheet", action="store_true", help="magenta-keyed mixed-size sheet, one global grid, no frame split")
     ap.add_argument("--frame", type=int, default=32)
     ap.add_argument("--height", type=int, help="target sprite height in art pixels (tallest sprite)")
     a = ap.parse_args()
     rgb = np.asarray(Image.open(a.raw).convert("RGB"))
 
-    if a.no_key:
+    if a.sheet:
+        img, s = sheet(rgb, a.px); info = f"grid={s}"
+    elif a.no_key:
         s = a.px or fit_grid(rgb[::1, ::1][:400, :400])[0]
         sx, ox, oy = (s, 0, 0) if a.px else fit_grid(rgb[:400, :400])
         img = Image.fromarray(sample(rgb, sx, ox, oy), "RGB"); info = f"grid={sx}"
