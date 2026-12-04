@@ -1,0 +1,9 @@
+.godot/
+builds/
+export/
+*.apk
+*.aab
+*.exe
+*.x86_64
+*.pck
+android/build/

@@ -1,0 +1,1412 @@
+{
+  "version": 1,
+  "pixel_filter": "nearest",
+  "assets": {
+    "tela_titulo": {
+      "path": "res://assets/scenes/tela_titulo.png",
+      "type": "scene",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/40_tela_titulo/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "cuidadores": {
+      "path": "res://assets/characters/cuidadores.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        192
+      ],
+      "source": "art/review/67_cuidadores/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 4
+    },
+    "feras_grandes": {
+      "path": "res://assets/creatures/feras_grandes.png",
+      "type": "spritesheet",
+      "size": [
+        208,
+        208
+      ],
+      "source": "art/review/72_feras_grandes/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "vale_santuario": {
+      "path": "res://assets/maps/vale_santuario.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/73_vale_santuario/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "anim_dragoes": {
+      "path": "res://assets/creatures/anim_dragoes.png",
+      "type": "spritesheet",
+      "size": [
+        512,
+        1152
+      ],
+      "source": "art/review/78_anim_dragoes/c_final.png",
+      "frame": 128,
+      "columns": 4,
+      "rows": 9,
+      "animations": [
+        {
+          "name": "ember_wyrm_walk",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "ember_wyrm_fly",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "ember_wyrm_fire_breath",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "ember_wyrm_eat",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "ember_wyrm_sleep",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "moss_drake_walk",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "moss_drake_glide",
+          "row": 6,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "moss_drake_pollen_breath",
+          "row": 7,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "moss_drake_sleep",
+          "row": 8,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        }
+      ]
+    },
+    "vale_santuario_noite": {
+      "path": "res://assets/maps/vale_santuario_noite.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/80_vale_santuario_noite/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "cenas_historia": {
+      "path": "res://assets/scenes/cenas_historia.png",
+      "type": "scene",
+      "size": [
+        480,
+        270
+      ],
+      "source": "art/review/79_cenas_historia/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "personagens_novos": {
+      "path": "res://assets/characters/personagens_novos.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        192
+      ],
+      "source": "art/review/68_personagens_novos/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 4
+    },
+    "npcs_negros": {
+      "path": "res://assets/characters/npcs_negros.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        288
+      ],
+      "source": "art/review/70_npcs_negros/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 6
+    },
+    "anim_protagonista_negra": {
+      "path": "res://assets/characters/anim_protagonista_negra.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        480
+      ],
+      "source": "art/review/75_anim_protagonista_negra/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 10,
+      "animations": [
+        {
+          "name": "walk_down",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "walk_up",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "walk_right",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "run_right",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "hoe",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "watering",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "axe",
+          "row": 6,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "fishing",
+          "row": 7,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "pickup",
+          "row": 8,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "hurt_faint",
+          "row": 9,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        }
+      ]
+    },
+    "anim_protagonista_negro": {
+      "path": "res://assets/characters/anim_protagonista_negro.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        480
+      ],
+      "source": "art/review/76_anim_protagonista_negro/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 10,
+      "animations": [
+        {
+          "name": "walk_down",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "walk_up",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "walk_right",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "run_right",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "hoe",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "watering",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "axe",
+          "row": 6,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "fishing",
+          "row": 7,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "pickup",
+          "row": 8,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "hurt_faint",
+          "row": 9,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        }
+      ]
+    },
+    "retratos_principais": {
+      "path": "res://assets/portraits/retratos_principais.png",
+      "type": "portrait",
+      "size": [
+        209,
+        209
+      ],
+      "source": "art/review/77_retratos_principais/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "retratos_npcs_negros": {
+      "path": "res://assets/portraits/retratos_npcs_negros.png",
+      "type": "portrait",
+      "size": [
+        255,
+        170
+      ],
+      "source": "art/review/71_retratos_npcs_negros/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "retratos_novos": {
+      "path": "res://assets/portraits/retratos_novos.png",
+      "type": "portrait",
+      "size": [
+        295,
+        147
+      ],
+      "source": "art/review/69_retratos_novos/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "npcs_2": {
+      "path": "res://assets/characters/npcs_2.png",
+      "type": "spritesheet",
+      "size": [
+        96,
+        288
+      ],
+      "source": "art/review/25_npcs_2/c_final.png",
+      "frame": 48,
+      "columns": 2,
+      "rows": 6
+    },
+    "npcs_caminhada": {
+      "path": "res://assets/characters/npcs_caminhada.png",
+      "type": "spritesheet",
+      "size": [
+        384,
+        288
+      ],
+      "source": "art/review/38_npcs_caminhada/c_final.png",
+      "frame": 48,
+      "columns": 8,
+      "rows": 6,
+      "animations": [
+        {
+          "name": "blacksmith_walk_down",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "blacksmith_walk_right",
+          "row": 0,
+          "start_col": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "archivist_walk_down",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "archivist_walk_right",
+          "row": 1,
+          "start_col": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "vendor_walk_down",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "vendor_walk_right",
+          "row": 2,
+          "start_col": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "tavern_keeper_walk_down",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "tavern_keeper_walk_right",
+          "row": 3,
+          "start_col": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "fisherman_walk_down",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "fisherman_walk_right",
+          "row": 4,
+          "start_col": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "alchemist_walk_down",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "alchemist_walk_right",
+          "row": 5,
+          "start_col": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "anim_npcs_rotina": {
+      "path": "res://assets/characters/anim_npcs_rotina.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        288
+      ],
+      "source": "art/review/64_anim_npcs_rotina/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 6,
+      "animations": [
+        {
+          "name": "blacksmith_hammer",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "vendor_arrange",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "tavern_keeper_wipe_mug",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "fisherman_cast",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "archivist_read",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "child_play_sword",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        }
+      ]
+    },
+    "primeira_criatura": {
+      "path": "res://assets/creatures/primeira_criatura.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        96
+      ],
+      "source": "art/review/7_primeira_criatura/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 2
+    },
+    "criaturas": {
+      "path": "res://assets/creatures/criaturas.png",
+      "type": "spritesheet",
+      "size": [
+        96,
+        144
+      ],
+      "source": "art/review/21_criaturas/c_final.png",
+      "frame": 48,
+      "columns": 2,
+      "rows": 3
+    },
+    "monstros_sombrios_chefes": {
+      "path": "res://assets/creatures/monstros_sombrios_chefes.png",
+      "type": "spritesheet",
+      "size": [
+        128,
+        128
+      ],
+      "source": "art/review/22_monstros_sombrios/c_final_chefes.png",
+      "frame": 64,
+      "columns": 2,
+      "rows": 2
+    },
+    "monstros_sombrios_pequenos": {
+      "path": "res://assets/creatures/monstros_sombrios_pequenos.png",
+      "type": "spritesheet",
+      "size": [
+        128,
+        192
+      ],
+      "source": "art/review/22_monstros_sombrios/c_final_pequenos.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "criaturas_3": {
+      "path": "res://assets/creatures/criaturas_3.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        144
+      ],
+      "source": "art/review/35_criaturas_3/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 3
+    },
+    "crescimento_filhote": {
+      "path": "res://assets/creatures/crescimento_filhote.png",
+      "type": "spritesheet",
+      "size": [
+        329,
+        131
+      ],
+      "source": "art/review/36_crescimento_filhote/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "anim_monstros": {
+      "path": "res://assets/creatures/anim_monstros.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        336
+      ],
+      "source": "art/review/61_anim_monstros/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 7,
+      "animations": [
+        {
+          "name": "lantern_wisp_float",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "lantern_wisp_attack",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "bramble_stalker_walk",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "bramble_stalker_lunge",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "bog_mimic_idle",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "bog_mimic_bite",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "hurt_defeat",
+          "row": 6,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "anim_chefes": {
+      "path": "res://assets/creatures/anim_chefes.png",
+      "type": "spritesheet",
+      "size": [
+        256,
+        320
+      ],
+      "source": "art/review/62_anim_chefes/c_final.png",
+      "frame": 64,
+      "columns": 4,
+      "rows": 5,
+      "animations": [
+        {
+          "name": "rootwarden_walk",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "rootwarden_slam",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "drowned_knight_walk",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "drowned_knight_sweep",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "hurt",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "anim_criaturas": {
+      "path": "res://assets/creatures/anim_criaturas.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        384
+      ],
+      "source": "art/review/63_anim_criaturas/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 8,
+      "animations": [
+        {
+          "name": "moss_hatchling_walk",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "moss_hatchling_idle_happy",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "water_otter_walk",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "stone_golem_sprout_walk",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "firefly_moth_flutter",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "cloud_ram_lamb_walk",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "lantern_koi_swim",
+          "row": 6,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "mirror_stag_fawn_walk",
+          "row": 7,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    "mapa_fazenda": {
+      "path": "res://assets/maps/mapa_fazenda.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/27_mapa_fazenda/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_vila": {
+      "path": "res://assets/maps/mapa_vila.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/28_mapa_vila/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "fazenda_noite": {
+      "path": "res://assets/maps/fazenda_noite.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/33_fazenda_noite/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "fazenda_inverno": {
+      "path": "res://assets/maps/fazenda_inverno.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/34_fazenda_inverno/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "fazenda_outono": {
+      "path": "res://assets/maps/fazenda_outono.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/43_fazenda_outono/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_estrada": {
+      "path": "res://assets/maps/mapa_estrada.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/44_mapa_estrada/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_floresta": {
+      "path": "res://assets/maps/mapa_floresta.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/45_mapa_floresta/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_lago": {
+      "path": "res://assets/maps/mapa_lago.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/46_mapa_lago/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_templo": {
+      "path": "res://assets/maps/mapa_templo.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/47_mapa_templo/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_mata_profunda": {
+      "path": "res://assets/maps/mapa_mata_profunda.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/48_mapa_mata_profunda/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_bosque": {
+      "path": "res://assets/maps/mapa_bosque.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/49_mapa_bosque/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_cavernas": {
+      "path": "res://assets/maps/mapa_cavernas.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/50_mapa_cavernas/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_serra": {
+      "path": "res://assets/maps/mapa_serra.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/51_mapa_serra/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "mapa_ilha": {
+      "path": "res://assets/maps/mapa_ilha.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/52_mapa_ilha/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "fazenda_chuva": {
+      "path": "res://assets/maps/fazenda_chuva.png",
+      "type": "map",
+      "size": [
+        478,
+        268
+      ],
+      "source": "art/review/57_fazenda_chuva/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "fazenda_amanhecer": {
+      "path": "res://assets/maps/fazenda_amanhecer.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/58_fazenda_amanhecer/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "interior_casa": {
+      "path": "res://assets/maps/interior_casa.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/53_interior_casa/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "interior_taverna": {
+      "path": "res://assets/maps/interior_taverna.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/54_interior_taverna/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "interior_loja": {
+      "path": "res://assets/maps/interior_loja.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/55_interior_loja/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "interior_ferraria": {
+      "path": "res://assets/maps/interior_ferraria.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/56_interior_ferraria/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "construcoes": {
+      "path": "res://assets/buildings/construcoes.png",
+      "type": "spritesheet",
+      "size": [
+        211,
+        206
+      ],
+      "source": "art/review/23_construcoes/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "itens": {
+      "path": "res://assets/items/itens.png",
+      "type": "spritesheet",
+      "size": [
+        268,
+        234
+      ],
+      "source": "art/review/26_itens/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "tileset": {
+      "path": "res://assets/tiles/tileset.png",
+      "type": "tileset",
+      "size": [
+        256,
+        256
+      ],
+      "source": "art/review/82_tileset/c_final.png",
+      "frame": 16,
+      "columns": 16,
+      "rows": 16
+    },
+    "construcoes_fazenda": {
+      "path": "res://assets/buildings/construcoes_fazenda.png",
+      "type": "spritesheet",
+      "size": [
+        255,
+        170
+      ],
+      "source": "art/review/83_construcoes_fazenda/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "automacao": {
+      "path": "res://assets/buildings/automacao.png",
+      "type": "spritesheet",
+      "size": [
+        255,
+        170
+      ],
+      "source": "art/review/84_automacao/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "animais_fazenda": {
+      "path": "res://assets/creatures/animais_fazenda.png",
+      "type": "spritesheet",
+      "size": [
+        147,
+        295
+      ],
+      "source": "art/review/85_animais_fazenda/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "animais_exoticos_aquario": {
+      "path": "res://assets/creatures/animais_exoticos_aquario.png",
+      "type": "spritesheet",
+      "size": [
+        255,
+        170
+      ],
+      "source": "art/review/86_animais_exoticos_aquario/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ui_loja_expansao": {
+      "path": "res://assets/ui/ui_loja_expansao.png",
+      "type": "ui",
+      "size": [
+        958,
+        479
+      ],
+      "source": "art/review/87_ui_loja_expansao/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "fazenda_expandida": {
+      "path": "res://assets/maps/fazenda_expandida.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/88_fazenda_expandida/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ui_inventario": {
+      "path": "res://assets/ui/ui_inventario.png",
+      "type": "ui",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/31_ui_inventario/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ui_diario": {
+      "path": "res://assets/ui/ui_diario.png",
+      "type": "ui",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/32_ui_diario/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ui_criacao_2": {
+      "path": "res://assets/ui/ui_criacao_2.png",
+      "type": "ui",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/74_ui_criacao_2/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ui_loja": {
+      "path": "res://assets/ui/ui_loja.png",
+      "type": "ui",
+      "size": [
+        480,
+        270
+      ],
+      "source": "art/review/42_ui_loja/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "ui_dialogo_pausa": {
+      "path": "res://assets/ui/ui_dialogo_pausa.png",
+      "type": "ui",
+      "size": [
+        959,
+        319
+      ],
+      "source": "art/review/81_ui_dialogo_pausa/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    },
+    "efeitos": {
+      "path": "res://assets/fx/efeitos.png",
+      "type": "spritesheet",
+      "size": [
+        192,
+        384
+      ],
+      "source": "art/review/37_efeitos/c_final.png",
+      "frame": 48,
+      "columns": 4,
+      "rows": 8,
+      "animations": [
+        {
+          "name": "tool_hit_dust",
+          "row": 0,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "harvest_sparkle",
+          "row": 1,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "sword_slash",
+          "row": 2,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 14,
+          "loop": true
+        },
+        {
+          "name": "nature_burst",
+          "row": 3,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "arcane_orb",
+          "row": 4,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "heal_glow",
+          "row": 5,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "water_splash",
+          "row": 6,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "affection_hearts",
+          "row": 7,
+          "start_col": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        }
+      ]
+    },
+    "mapa_mundi": {
+      "path": "res://assets/maps/mapa_mundi.png",
+      "type": "map",
+      "size": [
+        477,
+        268
+      ],
+      "source": "art/review/39_mapa_mundi/c_final.png",
+      "frame": null,
+      "columns": 1,
+      "rows": 1,
+      "freeform": true
+    }
+  }
+}

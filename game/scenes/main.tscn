@@ -1,0 +1,4 @@
+; UNVERIFIED: written as text without Godot installed.
+[gd_scene format=3]
+
+[node name="Main" type="Node2D"]
