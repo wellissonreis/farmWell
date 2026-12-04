@@ -40,3 +40,16 @@ Later: sprinklers/feeders (Automation T1), animals and buildings, creatures in t
 ## Not done
 - No Godot executable, export templates, Android SDK or signing key. Android export untested.
 - Art is concept-level for tiles; no tilemaps or collision data exist.
+
+## World scale and camera
+- The painted maps in `art/review` are layout references of about 1 screen only, not final world size.
+- In Godot every region is rebuilt with the 16px tileset (`art/review/82_tileset`) as a `TileMapLayer` several screens large.
+- Target sizes (tiles):
+  - Farm start: 80x60, growing per bought parcel of 20x20.
+  - Village: 120x80.
+  - Each wild region: 100x100+.
+  - Sanctuary valley: 90x70.
+- `Camera2D` follows the player with position smoothing and limits set to the region bounds.
+- View is 480x270 (~30x17 tiles), so the world scrolls instead of fitting one screen.
+- Buildings and props are separate sprites placed on the tile grid, not painted into the tilemap.
+- Regions connect by edge transitions (walk off the edge to load the neighbor region).
