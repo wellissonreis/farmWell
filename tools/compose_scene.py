@@ -88,18 +88,80 @@ def hero(row, col):
     return grab(75, col * 48, row * 48, col * 48 + 48, row * 48 + 48)
 
 
+CROP_CX = [20, 42, 62, 85, 107, 130, 150]
+CROP_CY = [12, 30, 47, 64, 81, 96, 109, 122, 135, 147]
+
+
 def crop_cell(row, col):
-    # crops sheet (101): 7 cols, centres measured on the sheet
-    cx = [20, 42, 62, 85, 107, 130, 150][col]
-    cy = [12, 30, 47, 64, 81, 96, 109, 122, 135, 147][row]
-    return grab(101, cx - 10, cy - 9, cx + 10, cy + 9)
+    # crops sheet (101): 7 cols, centres measured on the sheet; window bounded by neighbouring rows
+    cx, cy = CROP_CX[col], CROP_CY[row]
+    y0 = (CROP_CY[row - 1] + cy) // 2 if row else cy - 9
+    y1 = (cy + CROP_CY[row + 1]) // 2 + 1 if row < 9 else cy + 9
+    return grab(101, cx - 11, y0, cx + 11, y1)
+
+
+def fence_tile(c, r):
+    """Tile from the fence set (110): 11 cols x 2 rows (row 0 wood, row 1 stone)."""
+    return grab(110, c * T, r * T, c * T + T, r * T + T, trim=False)
+
+
+POND = ["..XXXX.", ".XXXXXX", "XXXXXXX", "XXXXXX.", ".XXXX.."]
+
+
+def draw_pond(cv, tx0, ty0, rnd):
+    """Organic pond: shoreline edge tiles chosen from the water mask (108 water block, cols 0-2 rows 7-9)."""
+    m = [[ch == "X" for ch in row] for row in POND]
+    H_, W_ = len(m), len(m[0])
+
+    def w(i, j):
+        return 0 <= j < H_ and 0 <= i < W_ and m[j][i]
+
+    for j in range(H_):
+        for i in range(W_):
+            if not m[j][i]:
+                continue
+            n, so, we, e = w(i, j - 1), w(i, j + 1), w(i - 1, j), w(i + 1, j)
+            r = 7 if not n else 9 if not so else 8
+            c = 0 if not we else 2 if not e else 1
+            if (r, c) == (8, 1) and rnd.random() < 0.25:
+                t = terr(rnd.choice([5, 6, 7]), 9)
+            else:
+                t = terr(c, r)
+            cv.alpha_composite(t, ((tx0 + i) * T, (ty0 + j) * T))
+
+
+FIELD = (9, 3, 13, 5)            # tilled block: tx, ty, w, h (tiles)
+
+
+def crops(cv, rnd):
+    """Crop stage sprites (101) on the tilled tiles, one crop type per row, mixed stages."""
+    tx0, ty0, w_, h_ = FIELD
+    for j, kind in zip(range(ty0 + 1, ty0 + h_ - 1), [1, 0, 4]):
+        for i in range(tx0 + 1, tx0 + w_ - 1):
+            stage = rnd.choices([1, 2, 3, 4], [2, 3, 3, 2])[0]
+            put(cv, crop_cell(kind, stage), i * T + 8, j * T + 14, 0)
+
+
+def fence(cv, gate=True):
+    """Wooden fence (110) ringing the tilled field, closed gate on the bottom side."""
+    tx0, ty0, w_, h_ = FIELD
+    x0, x1, y0, y1 = tx0 - 1, tx0 + w_, ty0 - 1, ty0 + h_
+    for i in range(x0, x1 + 1):
+        top = 4 if i == x0 else 5 if i == x1 else 0
+        bot = 6 if i == x0 else 7 if i == x1 else (9 if gate and i == (x0 + x1) // 2 else 0)
+        cv.alpha_composite(fence_tile(top, 0), (i * T, y0 * T))
+        cv.alpha_composite(fence_tile(bot, 0), (i * T, y1 * T))
+    for j in range(y0 + 1, y1):
+        for i in (x0, x1):
+            cv.alpha_composite(fence_tile(3, 0), (i * T, j * T))
 
 
 def icon(r, c):
     return grab(99, c * 51, r * 51, c * 51 + 51, r * 51 + 51)
 
 
-def base_farm(seed=3, pond=False):
+def base_farm(seed=3, pond=False, wood_fence=True):
+    pond_ = pond
     rnd = random.Random(seed)
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     # seeded grass variants: mostly plain/patch, rare decor tiles (all seam-free)
@@ -110,19 +172,22 @@ def base_farm(seed=3, pond=False):
     # dirt path along the bottom (3 rows, edge tiles blend into grass); runs off-canvas both sides
     patch(cv, 1, -1, 12, 32, 3)
     # tilled field: 3x3 autotile block with seedlings
-    patch(cv, 4, 9, 3, 13, 5)
-    if pond:
-        patch(cv, 7, 4, 1, 5, 4)
+    patch(cv, 4, *FIELD)
+    if pond_:
+        draw_pond(cv, 0, 1, rnd)
     # rocks, bushes, tufts (shadowed props)
     for x, y, k in [(250, 186, 0), (36, 168, 1), (440, 180, 2), (300, 100, 1), (112, 178, 0), (410, 120, 1)]:
         put(cv, prop(*BUSHES[k % 3]), x, y)
     for x, y, k in [(60, 150, 1), (320, 190, 0), (410, 168, 2)]:
         put(cv, prop(*ROCKS[k]), x, y)
-    put(cv, prop(*STUMP), 128, 100)
+    put(cv, prop(*STUMP), 104, 120)
+    crops(cv, rnd)
+    if wood_fence:
+        fence(cv)
     for x, y in [(240, 44), (60, 195), (435, 100)]:
         put(cv, prop(*TUFT), x, y, 0)
     if pond:
-        for x, y in [(80, 86), (132, 86)]:
+        for x, y in [(26, 100), (84, 100), (114, 58), (48, 24)]:
             put(cv, prop(*CATTAIL), x, y, 0)
     # trees framing the edges (shadow under each)
     for k, x, y in [("big", 30, 40), ("oak", 454, 66), ("pine", 424, 30), ("apple", 205, 188),
@@ -134,7 +199,7 @@ def base_farm(seed=3, pond=False):
 def objects_farm(cv):
     # barrel, sprinkler (84), chickens (85), cow
     put(cv, grab(84, 10, 10, 36, 40), 70, 120)
-    put(cv, grab(84, 4, 130, 36, 164), 224, 130)
+    put(cv, grab(84, 4, 130, 36, 164), 236, 112)
     put(cv, grab(85, 12, 2, 34, 22), 330, 150)
     put(cv, grab(85, 46, 2, 68, 22), 362, 162)
     put(cv, grab(85, 12, 26, 34, 38), 346, 172)
@@ -212,7 +277,7 @@ def scene_100():
 
 
 def scene_107():
-    cv = base_farm(seed=7)
+    cv = base_farm(seed=7, wood_fence=False)
     rnd = random.Random(11)
     # rune fence (real sprite) along the field, scarecrow, torches
     for x in range(150, 330, 30):
