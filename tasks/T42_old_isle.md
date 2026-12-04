@@ -1,0 +1,3 @@
+Task T42 (ART). Read art/STYLE.md and art/VISION.md first; follow STYLE strictly (48-color palette, no text, no UI). Generate ONE image with the native image generation tool, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), matching the approved scenes in art/review/. Top-down 3/4 game scene, 16x16 tile grid, 480x270 art-pixels, no characters, readable walkable paths.
+Content: Old Isle: rocky island in a turquoise sea, overgrown ancient stone fortress ruins with towers and an arch, a huge tree growing through the ruins, sandy cove with a small wooden dock and a moored sailboat, tide pools, seagulls, smaller islets around. Bright daylight.
+Save art/raw/T42_old_isle.png

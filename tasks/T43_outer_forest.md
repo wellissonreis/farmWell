@@ -1,0 +1,3 @@
+Task T43 (ART). Read art/STYLE.md and art/VISION.md first; follow STYLE strictly (48-color palette, no text, no UI). Generate ONE image with the native image generation tool, genuine low-res pixel art upscaled with nearest neighbor (uniform square pixels), matching the approved scenes in art/review/. Top-down 3/4 game scene, 16x16 tile grid, 480x270 art-pixels, no characters, readable walkable paths.
+Content: Outer Forest: friendly sunlit woodland with a natural dirt trail, clearing with berry bushes, herb patches, mushrooms, a small creek with stepping stones, fallen logs, rocks, a woodcutter's stump with an axe, rabbits' burrow. Calm and inviting.
+Save art/raw/T43_outer_forest.png
